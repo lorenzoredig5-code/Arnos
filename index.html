@@ -9,12 +9,13 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body { 
       font-family: Arial, Helvetica, sans-serif; 
-      background-color: #f8f9fa; 
-      color: #222222; 
+      background-color: #09090d; 
+      color: #f1f3f4; 
       line-height: 1.5; 
       transition: background 0.8s ease, color 0.5s ease;
       position: relative;
       min-height: 100vh;
+      overflow-x: hidden;
     }
 
     /* BETA 3.0 SPLASH */
@@ -60,45 +61,36 @@
       color: #f1f3f4 !important;
       border-color: rgba(255, 255, 255, 0.15) !important;
     }
-    body.theme-night input, 
-    body.theme-night select, 
-    body.theme-night textarea {
-      background-color: #0b1324 !important;
-      color: #ffffff !important;
-      border-color: #1e2d4a !important;
-    }
 
     /* HEADER & NAVIGATION */
     header {
-      border-bottom: 1px solid #dadce0; padding: 10px 16px; display: flex; flex-wrap: wrap;
-      align-items: center; justify-content: space-between; background-color: #ffffff; gap: 10px;
+      border-bottom: 1px solid #27272a; padding: 10px 16px; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; background-color: #09090d; gap: 10px;
       position: sticky; top: 0; z-index: 100;
     }
-    .logo { font-size: 22px; font-weight: bold; color: #1a73e8; cursor: pointer; display: flex; align-items: center; gap: 6px; }
-    .version-tag { font-size: 11px; font-weight: bold; background: #e8f0fe; color: #1a73e8; padding: 2px 6px; border-radius: 10px; border: 1px solid #aecbfa; }
-    .search-bar-container { flex: 1 1 200px; max-width: 350px; display: flex; align-items: center; }
+    .logo { font-size: 22px; font-weight: bold; color: #ffffff; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+    .version-tag { font-size: 11px; font-weight: bold; background: rgba(37,244,238,0.14); color: #25f4ee; padding: 2px 6px; border-radius: 10px; border: 1px solid rgba(37,244,238,0.45); }
+    .search-bar-container { flex: 1 1 180px; max-width: 320px; display: flex; align-items: center; }
 
     /* INPUTS */
     input[type="text"], input[type="password"], input[type="date"], input[type="number"], input[type="color"], select, textarea {
-      width: 100%; padding: 8px 12px; border: 1px solid #dadce0; border-radius: 6px;
-      font-family: Arial, sans-serif; font-size: 14px; background-color: #ffffff; color: #222222;
+      width: 100%; padding: 8px 12px; border: 1px solid #27272a; border-radius: 8px;
+      font-family: Arial, sans-serif; font-size: 14px; background-color: #18181b; color: #ffffff;
       direction: ltr !important; text-align: left !important; box-sizing: border-box; margin-bottom: 8px;
     }
-    input:focus, select:focus, textarea:focus { outline: none; border-color: #1a73e8; box-shadow: 0 0 0 2px rgba(26,115,232,0.2); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #fe2c55; }
 
-    /* BOTÕES COM EFEITO LIQUID GLASS */
+    /* BOTÕES */
     button {
       position: relative;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px double rgba(51, 51, 51, 0.08);
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 9999px;
-      color: #3c4043;
+      color: #ffffff;
       font-family: Arial, sans-serif;
       font-size: 13px;
       font-weight: 600;
-      padding: 8px 18px;
+      padding: 8px 16px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
@@ -106,123 +98,105 @@
       gap: 6px;
       white-space: nowrap;
       user-select: none;
-      -webkit-user-select: none;
-      box-shadow:
-        inset 2px -2px 1px -1px rgba(255, 255, 255, 0.9),
-        inset -2px 2px 1px -1px rgba(255, 255, 255, 0.9),
-        inset 6px -6px 1px -6px rgba(255, 255, 255, 0.55),
-        inset -6px 6px 1px -6px rgba(255, 255, 255, 0.55),
-        inset 0 0 2px rgba(0, 0, 0, 0.3),
-        0 4px 10px rgba(0, 0, 0, 0.1);
-      transition: all 0.25s cubic-bezier(0.25, 1, 0.5, 1);
-      overflow: hidden;
-      filter: brightness(0.95);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
-
-    button::before {
-      content: ""; position: absolute; z-index: 1; top: 15%; left: 50%;
-      transform: translateX(-50%); width: calc(100% - 12px); height: calc(100% - 12px);
-      border-radius: 9999px; border: 1px solid rgba(255, 255, 255, 0.6);
-      filter: blur(4px); pointer-events: none;
-    }
-
-    button:hover {
-      background: rgba(255, 255, 255, 0.45); transform: translateY(-2px); filter: brightness(1.05);
-    }
-    button:active { transform: scale(0.94) translateY(1px); }
-
-    button.btn-primary { background: rgba(26, 115, 232, 0.85); color: #ffffff; }
-    button.btn-success { background: rgba(24, 128, 56, 0.85); color: #ffffff; }
-    button.btn-danger { background: rgba(217, 48, 37, 0.85); color: #ffffff; }
-    button.btn-purple { background: rgba(142, 36, 170, 0.85); color: #ffffff; }
+    button:hover { background: rgba(255, 255, 255, 0.2); }
+    button:active { transform: scale(0.95); }
+    button.btn-primary { background: #fe2c55; border-color: #fe2c55; color: #ffffff; }
+    button.btn-success { background: #188038; border-color: #188038; color: #ffffff; }
+    button.btn-danger { background: #d93025; border-color: #d93025; color: #ffffff; }
+    button.btn-purple { background: #8e24aa; border-color: #8e24aa; color: #ffffff; }
 
     nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-user { font-weight: bold; font-size: 13px; cursor: pointer; color: #1a73e8; text-decoration: underline; }
+    .nav-user { font-weight: bold; font-size: 13px; cursor: pointer; color: #25f4ee; }
 
-    /* BOTÃO DE NOTIFICAÇÃO EM CÍRCULO */
-    .notification-circle-btn {
-      width: 40px; height: 40px; border-radius: 50%; padding: 0; position: relative; font-size: 18px;
-    }
+    .notification-circle-btn { width: 38px; height: 38px; border-radius: 50%; padding: 0; position: relative; font-size: 16px; }
     .notification-badge-counter {
-      position: absolute; top: -4px; right: -4px; background-color: #d93025; color: #ffffff;
-      border: 2px solid #ffffff; border-radius: 50%; padding: 1px 5px; font-size: 10px; font-weight: bold; min-width: 18px; text-align: center;
+      position: absolute; top: -4px; right: -4px; background-color: #fe2c55; color: #ffffff;
+      border: 2px solid #09090d; border-radius: 50%; padding: 1px 5px; font-size: 10px; font-weight: bold; min-width: 18px; text-align: center;
     }
 
-    /* BADGES DA CONTA ARNOS */
+    /* BADGES */
     .badge-square {
       display: inline-block; padding: 2px 6px; font-size: 10px; font-weight: bold;
       border-radius: 4px; margin-left: 4px; vertical-align: middle; color: #ffffff; text-transform: uppercase;
     }
-    .badge-dono { background-color: #d93025; border: 1px solid #b31412; }
-    .badge-bot { background-color: #1a73e8; border: 1px solid #1557b0; }
-    .badge-dev { background-color: #8e24aa; border: 1px solid #6a1b9a; }
+    .badge-dono { background-color: #fe2c55; }
+    .badge-bot { background-color: #1a73e8; }
+    .badge-dev { background-color: #8e24aa; }
 
     @keyframes rainbowBorder {
       0% { border-color: #ff0000; } 20% { border-color: #ff7f00; } 40% { border-color: #ffff00; }
       60% { border-color: #00ff00; } 80% { border-color: #0000ff; } 100% { border-color: #8b00ff; }
     }
-    .card-arnos-special { border: 3px solid #ff0000 !important; animation: rainbowBorder 4s infinite linear; }
+    .card-arnos-special { border: 2px solid #ff0000 !important; animation: rainbowBorder 4s infinite linear; }
 
-    /* AVATAR SYSTEM */
+    /* AVATARS */
     .user-avatar {
-      width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background-color: #bdc1c6;
-      display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 14px; flex-shrink: 0; border: 1px solid #dadce0;
+      width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background-color: #27272a;
+      display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 14px; flex-shrink: 0; border: 1px solid #3f3f46;
     }
     .user-avatar.small { width: 28px; height: 28px; font-size: 11px; }
-    .user-avatar.large { width: 70px; height: 70px; font-size: 24px; }
+    .user-avatar.large { width: 76px; height: 76px; font-size: 26px; }
     .group-avatar {
       width: 50px; height: 50px; border-radius: 12px; object-fit: cover; background-color: #1a73e8;
-      display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 18px; border: 1px solid #dadce0;
+      display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 18px;
     }
     .author-container { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .badge-container { position: relative; display: inline-block; }
     .badge {
-      position: absolute; top: -6px; right: -6px; background-color: #d93025; color: #ffffff;
-      border: 2px solid #ffffff; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold;
+      position: absolute; top: -6px; right: -6px; background-color: #fe2c55; color: #ffffff;
+      border: 2px solid #09090d; border-radius: 50%; padding: 2px 6px; font-size: 10px; font-weight: bold;
     }
-    .credits-display { background-color: #e6f4ea; color: #137333; padding: 6px 14px; border-radius: 16px; font-weight: bold; font-size: 16px; border: 1px solid #ceedd6; display: inline-flex; align-items: center; gap: 6px; }
+    .credits-display { background-color: rgba(24,128,56,0.22); color: #4ade80; padding: 6px 12px; border-radius: 16px; font-weight: bold; font-size: 14px; border: 1px solid rgba(74,222,128,0.35); display: inline-flex; align-items: center; gap: 6px; }
 
     /* CONTAINER & CARDS */
-    .container { max-width: 800px; margin: 16px auto; padding: 0 12px 86px; }
-    .card { background-color: #ffffff; border: 1px solid #dadce0; border-radius: 12px; padding: 16px; margin-bottom: 16px; position: relative; }
-    .item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
-    .author-name { font-weight: bold; color: #1a73e8; }
-    .item-date { font-size: 12px; color: #70757a; }
-    .item-content { font-size: 14px; margin-bottom: 12px; white-space: pre-wrap; cursor: pointer; word-break: break-word; }
-    .post-img { width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee; cursor: pointer; }
-    .product-img { width: 100%; max-height: 300px; object-fit: cover; border-radius: 8px; margin-bottom: 10px; border: 1px solid #eee; }
-    .product-price { font-size: 18px; font-weight: bold; color: #188038; margin-bottom: 4px; }
+    .container { max-width: 680px; margin: 12px auto; padding: 0 12px 84px; }
+    .card { background-color: #14141a; border: 1px solid #27272a; border-radius: 14px; padding: 16px; margin-bottom: 14px; position: relative; }
+    .item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+    .author-name { font-weight: bold; color: #ffffff; }
+    .item-date { font-size: 12px; color: #a1a1aa; }
+    .item-content { font-size: 14px; margin-bottom: 10px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
+    .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid #27272a; cursor: pointer; }
 
     /* MEME STICKER SYSTEM */
     .meme-sticker { max-width: 150px; max-height: 150px; border-radius: 8px; margin: 6px 0; display: block; object-fit: contain; }
-    .meme-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 8px; padding: 10px; background: rgba(0,0,0,0.04); border-radius: 8px; max-height: 180px; overflow-y: auto; margin-bottom: 8px; border: 1px solid #dadce0; }
+    .meme-picker-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(75px, 1fr)); gap: 8px; padding: 10px; background: #18181b; border-radius: 8px; max-height: 180px; overflow-y: auto; margin-bottom: 8px; border: 1px solid #27272a; }
     .meme-picker-item { width: 100%; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
-    .meme-picker-item:hover { border-color: #1a73e8; }
+    .meme-picker-item:hover { border-color: #25f4ee; }
 
-    /* TIKTOK FOR YOU MODE */
+    /* TIKTOK FOR YOU MODE (ÚNICO FEED) */
     .fyp-feed-shell {
-      position: relative; height: 74vh; min-height: 520px; border-radius: 16px; overflow: hidden;
-      background: #000; color: #fff; border: 1px solid #27272a; margin-bottom: 16px;
+      position: relative; height: calc(100vh - 148px); min-height: 540px; max-height: 820px;
+      border-radius: 18px; overflow: hidden; background: #000; color: #fff; border: 1px solid #27272a;
     }
-    .fyp-scroll {
-      height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none;
-    }
+    .fyp-scroll { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
     .fyp-scroll::-webkit-scrollbar { display: none; }
     .fyp-slide {
       position: relative; height: 100%; width: 100%; scroll-snap-align: start; scroll-snap-stop: always;
-      display: flex; flex-direction: column; justify-content: flex-end; padding: 24px 74px 24px 18px;
+      display: flex; flex-direction: column; justify-content: flex-end; padding: 20px 76px 24px 18px;
       background: radial-gradient(circle at 25% 20%, #242638, #09090d 72%);
+      overflow: hidden;
     }
-    .fyp-media { position: absolute; inset: 0; display: grid; place-items: center; padding: 24px 68px 120px 18px; pointer-events: none; }
+    .fyp-media {
+      position: absolute; inset: 0; display: grid; place-items: center;
+      padding: 18px 68px 250px 18px; pointer-events: none;
+    }
     .fyp-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
-    .fyp-sticker { font-size: 112px; }
-    .fyp-meta { position: relative; z-index: 4; }
+    .fyp-sticker { font-size: 96px; }
+    .fyp-meta {
+      position: relative; z-index: 4; max-height: 36vh; overflow-y: auto;
+      padding: 10px 12px; border-radius: 12px;
+      background: linear-gradient(180deg, rgba(9,9,13,0.72), rgba(9,9,13,0.92));
+      backdrop-filter: blur(6px);
+      overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap;
+    }
     .fyp-rail {
       position: absolute; right: 12px; bottom: 26px; z-index: 6;
       display: flex; flex-direction: column; align-items: center; gap: 14px;
     }
     .fyp-action {
-      width: 48px; height: 48px; border-radius: 50%; padding: 0; background: rgba(24,24,27,0.88);
+      width: 48px; height: 48px; border-radius: 50%; padding: 0; background: rgba(24,24,27,0.9);
       color: #fff; border: 1px solid rgba(255,255,255,0.22); font-size: 20px; flex-direction: column; gap: 1px;
     }
     .fyp-action.liked { color: #fe2c55; border-color: #fe2c55; }
@@ -230,23 +204,17 @@
 
     /* TIKTOK-STYLE PROFILE HEADER */
     .tiktok-profile-banner {
-      background: #0b0b0f; color: #fff; border-radius: 16px; padding: 20px 16px;
+      background: #14141a; color: #fff; border-radius: 16px; padding: 20px 16px;
       margin-bottom: 14px; border: 1px solid #27272a;
     }
-    .tiktok-profile-banner .author-name,
-    .tiktok-profile-banner #profile-stats-summary,
-    .tiktok-profile-banner #profile-bio-display { color: #e4e4e7 !important; }
 
-    /* TIKTOK AUTH (FIRST SCREENSHOT) */
+    /* TIKTOK AUTH */
     .auth-box.tiktok-auth {
-      max-width: 420px; background: #09090d; color: #ffffff; border: 1px solid #27272a;
+      max-width: 420px; margin: 20px auto; background: #14141a; color: #ffffff; border: 1px solid #27272a;
       border-radius: 18px; padding: 26px 22px;
     }
-    .auth-box.tiktok-auth input {
-      background: #18181b; color: #ffffff; border: 1px solid #27272a; border-radius: 10px; padding: 12px;
-    }
     .tiktok-logo-mark {
-      width: 64px; height: 64px; border-radius: 16px; background: #141418; margin: 0 auto 10px;
+      width: 64px; height: 64px; border-radius: 16px; background: #09090d; margin: 0 auto 10px;
       display: grid; place-items: center; font-size: 32px; font-weight: 900;
       box-shadow: -3px -2px 0 #25f4ee, 3px 2px 0 #fe2c55;
     }
@@ -261,10 +229,10 @@
     .tiktok-submit-btn { width: 100%; background: #fe2c55 !important; color: #fff !important; border-radius: 12px !important; padding: 13px !important; font-size: 15px !important; }
 
     /* COMMENTS & REPLY THREADS */
-    .comments-section { border-top: 1px solid #eee; padding-top: 10px; margin-top: 10px; }
-    .comment-item { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 8px 12px; margin-bottom: 6px; font-size: 13px; color: #222; }
+    .comments-section { border-top: 1px solid #27272a; padding-top: 10px; margin-top: 10px; }
+    .comment-item { background: #18181b; border: 1px solid #27272a; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; color: #f4f4f5; overflow-wrap: anywhere; }
     .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
-    .reply-thread { margin-left: 14px; margin-top: 6px; padding-left: 10px; border-left: 2px solid #1a73e8; }
+    .reply-thread { margin-left: 14px; margin-top: 6px; padding-left: 10px; border-left: 2px solid #25f4ee; }
 
     /* TIKTOK BOTTOM DOCK */
     .tiktok-bottom-dock {
@@ -273,7 +241,7 @@
       display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
     }
     .dock-btn {
-      background: transparent !important; border: none !important; box-shadow: none !important; backdrop-filter: none !important;
+      background: transparent !important; border: none !important;
       color: #a1a1aa !important; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px;
     }
     .dock-btn.active { color: #ffffff !important; }
@@ -282,37 +250,23 @@
       font-size: 22px; font-weight: 900; margin: 0 auto; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55 !important;
     }
 
-    /* CHAT / TABS / DROPDOWN / SCRATCH BLOCKS */
-    .chat-container { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; border: 1px solid #dadce0; padding: 12px; border-radius: 12px; margin-bottom: 12px; background-color: #fcfcfc; }
-    .chat-bubble { padding: 8px 12px; border-radius: 12px; max-width: 75%; font-size: 14px; }
-    .chat-bubble.mine { background-color: #e8f0fe; align-self: flex-end; color: #1a73e8; }
-    .chat-bubble.other { background-color: #ffffff; align-self: flex-start; color: #202124; border: 1px solid #dadce0; }
-    .tabs { display: flex; border-bottom: 1px solid #dadce0; margin-bottom: 16px; overflow-x: auto; width: 100%; }
-    .tab-btn { border: none; background: none; border-radius: 0; padding: 8px 14px; border-bottom: 3px solid transparent; color: #5f6368; font-weight: bold; white-space: nowrap; box-shadow: none; backdrop-filter: none; filter: none; }
-    .tab-btn.active { border-bottom-color: #1a73e8; color: #1a73e8; }
-    .stats-table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13px; }
-    .stats-table th, .stats-table td { border: 1px solid #dadce0; padding: 8px 12px; text-align: left; }
-    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 4px; margin-top: 10px; text-align: center; }
-    .calendar-day { border: 1px solid #dadce0; border-radius: 6px; padding: 6px 2px; font-size: 11px; background-color: #ffffff; }
-    .calendar-day.active { background-color: #e6f4ea; border-color: #34a853; font-weight: bold; }
-    .logo-dropdown, .mod-buttons-dropdown { position: absolute; top: 50px; left: 16px; background: #ffffff; border: 1px solid #dadce0; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); width: 240px; z-index: 1000; padding: 8px; }
-    .logo-dropdown-item { padding: 8px 12px; font-size: 13px; cursor: pointer; border-radius: 6px; display: flex; align-items: center; gap: 8px; }
-    .scratch-block-item { background: #ffab19; color: white; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .scratch-block-item.color-block { background: #4a90e2; }
-    .scratch-block-item.visual-block { background: #9966ff; }
-    .scratch-block-item.audio-block { background: #0f9d58; }
-    .scratch-block-item.anim-block { background: #e91e63; }
-    .scratch-block-item.action-block { background: #e65100; }
-    .scratch-block-item.scene-block { background: #00897b; }
-    .frame-box { background: #ffffff; color: #222; border: 1px dashed #1a73e8; border-radius: 8px; padding: 10px; margin-bottom: 8px; font-size: 12px; }
-    .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.48); display: flex; align-items: center; justify-content: center; z-index: 1000; backdrop-filter: blur(4px); }
-    .modal-card { background: #fff; border-radius: 12px; border: 1px solid #dadce0; width: 92%; max-width: 580px; max-height: 90vh; display: flex; flex-direction: column; }
-    .modal-header { padding: 12px 16px; border-bottom: 1px solid #dadce0; display: flex; justify-content: space-between; align-items: center; }
+    /* TABS / DROPDOWN / MODALS / RETROSPECTIVA */
+    .tabs { display: flex; border-bottom: 1px solid #27272a; margin-bottom: 14px; overflow-x: auto; width: 100%; }
+    .tab-btn { border: none; background: none; border-radius: 0; padding: 8px 14px; border-bottom: 3px solid transparent; color: #a1a1aa; font-weight: bold; white-space: nowrap; }
+    .tab-btn.active { border-bottom-color: #fe2c55; color: #ffffff; }
+    .logo-dropdown { position: absolute; top: 52px; left: 16px; background: #14141a; border: 1px solid #27272a; border-radius: 10px; width: 240px; z-index: 1000; padding: 8px; }
+    .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: flex; align-items: center; justify-content: center; z-index: 1200; backdrop-filter: blur(5px); }
+    .modal-card { background: #14141a; color: #f4f4f5; border-radius: 16px; border: 1px solid #27272a; width: 92%; max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; }
+    .modal-header { padding: 12px 16px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
     .error-msg { color: #ff6b81; font-size: 13px; margin-bottom: 12px; }
-    .help-banner { background-color: #fce8e6; border: 1px solid #fad2cf; color: #c5221f; border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; font-size: 14px; }
-    .loading-step-item { font-size: 13px; color: #5f6368; margin-bottom: 6px; text-align: left; display: flex; align-items: center; gap: 8px; }
-    .loading-step-item.done { color: #188038; font-weight: bold; }
+    .help-banner { background-color: rgba(217,48,37,0.16); border: 1px solid rgba(255,107,129,0.45); color: #ffd6dc; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+    .retro-box { background: linear-gradient(135deg, #1a162d, #0f172a); border: 1px solid rgba(37,244,238,0.35); border-radius: 14px; padding: 14px; margin-top: 12px; }
+    .retro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+    .retro-stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; }
+    .retro-stat small { display: block; color: #a1a1aa; font-size: 11px; }
+    .retro-stat strong { font-size: 14px; color: #25f4ee; overflow-wrap: anywhere; }
+    .scratch-block-item { background: #00897b; color: white; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -322,7 +276,7 @@
   <div id="arnos-beta3-splash">
     <div class="beta3-chip">VERSÃO 3.0 • BETA 1</div>
     <h1 style="font-size: 32px;">Arnos</h1>
-    <p style="font-size: 13px; color: #a1a1aa;">Carregando For You e módulos...</p>
+    <p style="font-size: 13px; color: #a1a1aa;">Carregando For You...</p>
   </div>
 
   <!-- CANVAS DE PARTÍCULAS DE NEVE MOD -->
@@ -333,44 +287,28 @@
     <div class="logo" onclick="toggleLogoGroupsMenu(event)">
       <span id="logo-text-display">Arnos</span> <span class="version-tag">v3.0 BETA 1</span>
     </div>
-    
     <div id="logo-groups-dropdown" class="logo-dropdown hidden">
-      <div style="font-size: 11px; font-weight: bold; color: #70757a; padding: 4px 8px;">OS SEUS GRUPOS</div>
+      <div style="font-size: 11px; font-weight: bold; color: #a1a1aa; padding: 4px 8px;">OS SEUS GRUPOS</div>
       <div id="logo-dropdown-groups-list"></div>
     </div>
-
     <div class="search-bar-container">
-      <input type="text" id="search-input" placeholder="Pesquisar no Arnos..." oninput="handleGlobalSearch(this.value)" autocomplete="off" dir="ltr">
+      <input type="text" id="search-input" placeholder="Pesquisar no Arnos..." oninput="handleGlobalSearch(this.value)" autocomplete="off" style="margin-bottom:0;">
     </div>
-
     <nav>
-      <div id="mod-custom-header-buttons-container" style="display:inline-flex; align-items:center; gap:8px; position:relative;"></div>
-
-      <button onclick="navigateTo('feed')">Home</button>
+      <div id="mod-custom-header-buttons-container" style="display:inline-flex; align-items:center; gap:8px;"></div>
       <button onclick="navigateTo('groups')">👥 Grupos</button>
-      <button onclick="navigateTo('marketplace')">🛍️ Arnos Shop</button>
-      <div style="display:inline-flex; flex-direction:column; align-items:center; vertical-align:middle;">
-        <button onclick="navigateTo('mods')">🧩 Mods</button>
-        <span style="font-size: 10px; font-weight: bold; color: #1a73e8; margin-top: 2px;">beta</span>
-      </div>
-      
+      <button onclick="navigateTo('marketplace')">🛍️ Shop</button>
+      <button onclick="navigateTo('mods')">🧩 Mods</button>
       <button class="notification-circle-btn btn-primary" onclick="openNotificationsModal()" title="Notificações">
-        🔔
-        <span id="global-notification-counter" class="notification-badge-counter hidden">0</span>
+        🔔 <span id="global-notification-counter" class="notification-badge-counter hidden">0</span>
       </button>
-
-      <button class="notification-circle-btn" onclick="openModDiscontinuedSettingsModal()" title="Configurações do App">⚙️</button>
-
       <div class="badge-container">
         <button onclick="navigateTo('messages')">Mensagens</button>
         <span id="msg-badge" class="badge hidden">0</span>
       </div>
-
       <span class="credits-display">💳 <span id="user-credits-val">0.00</span></span>
-      <button id="nav-adm-btn" class="btn-danger hidden" onclick="navigateTo('admin')">⚙️ Painel ADM</button>
-      <button onclick="navigateTo('profile', currentUserData ? currentUserData.username : '')">Meu Perfil</button>
-      <span id="nav-user-link" class="nav-user" onclick="navigateTo('profile', currentUserData ? currentUserData.username : '')"></span>
-      <button onclick="logout()">Log out</button>
+      <button id="nav-adm-btn" class="btn-danger hidden" onclick="navigateTo('admin')">⚙️ ADM</button>
+      <button onclick="logout()">Sair</button>
     </nav>
   </header>
 
@@ -382,7 +320,7 @@
         <button onclick="closeModDiscontinuedSettingsModal()">✕</button>
       </div>
       <div class="modal-body">
-        <div class="help-banner" style="margin-bottom: 14px;">
+        <div class="help-banner">
           <strong>⚠️ Mod descontinuado</strong><br>
           Infelizmente o <strong>mod foi descontinuado</strong> e removido. Isso ocorreu por problemas graves de moderação, já que estavam criando coisas inapropriadas com o mod — como papéis de parede com imagens adultas e outras irregularidades.
         </div>
@@ -391,14 +329,24 @@
     </div>
   </div>
 
-  <!-- MODAL DE AVISO DE MOD DESCONHECIDO -->
+  <!-- MODAL: MAIS INFORMAÇÕES + RETROSPECTIVA 2027 -->
+  <div id="modal-user-more-info" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 480px;">
+      <div class="modal-header">
+        <h3>ℹ️ Mais informações</h3>
+        <button onclick="closeUserMoreInfoModal()">✕</button>
+      </div>
+      <div class="modal-body" id="user-more-info-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL: AVISO DE MOD DESCONHECIDO -->
   <div id="modal-unknown-mod-warning" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width: 420px; text-align: center; padding: 10px;">
+    <div class="modal-card" style="max-width: 420px; text-align: center;">
       <div class="modal-body">
-        <h3 style="color: #d93025; margin-bottom: 12px;">⚠️ Aviso, você está rodando um mod desconhecido</h3>
-        <p style="font-size: 14px; font-weight: bold; margin-bottom: 8px;">Deseja continuar?</p>
-        <p style="font-size: 13px; color: #5f6368; margin-bottom: 20px;">Esse mod editará seu site inteiro</p>
-        <div style="display: flex; gap: 10px; justify-content: center;">
+        <h3 style="color: #ff6b81; margin-bottom: 10px;">⚠️ Aviso, você está rodando um mod desconhecido</h3>
+        <p style="font-size: 13px; color: #a1a1aa; margin-bottom: 16px;">Esse mod editará seu site inteiro. Deseja continuar?</p>
+        <div style="display: flex; gap: 10px;">
           <button class="btn-danger" onclick="cancelActiveModForUser()" style="flex: 1;">Cancelar mod</button>
           <button class="btn-primary" onclick="closeUnknownModWarning()" style="flex: 1;">Continuar</button>
         </div>
@@ -406,33 +354,27 @@
     </div>
   </div>
 
-  <!-- MODAL DE TODAS AS NOTIFICAÇÕES -->
+  <!-- MODAL: NOTIFICAÇÕES -->
   <div id="modal-notifications" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3>🔔 Notificações</h3>
-        <button onclick="closeNotificationsModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3>🔔 Notificações</h3><button onclick="closeNotificationsModal()">✕</button></div>
       <div class="modal-body" id="notifications-modal-content-list"></div>
     </div>
   </div>
 
-  <!-- MODAL POP-UP: CRIAR PUBLICAÇÃO (FIGURINHA + FOTO + TEXTO + PUBLICAR) -->
+  <!-- MODAL: CRIAR PUBLICAÇÃO (+) -->
   <div id="modal-quick-create-post" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3>✨ Criar publicação</h3>
-        <button onclick="closeQuickCreateModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3>✨ Criar publicação</h3><button onclick="closeQuickCreateModal()">✕</button></div>
       <div class="modal-body">
         <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px; flex-wrap:wrap;">
           <button class="btn-primary" type="button" onclick="toggleMemePicker('quick')">🎭 Figurinha / Meme</button>
           <label class="btn-purple" style="margin:0; cursor:pointer;">🖼️ Foto <input type="file" id="quick-post-image-file" accept="image/*" hidden></label>
-          <span id="quick-post-selected-meme-tag" style="font-size:12px; color:#1a73e8; font-weight:bold;"></span>
+          <span id="quick-post-selected-meme-tag" style="font-size:12px; color:#25f4ee; font-weight:bold;"></span>
         </div>
         <div id="quick-post-meme-picker" class="meme-picker-grid hidden"></div>
         <div id="quick-post-img-preview" style="margin-bottom:8px;"></div>
-        <textarea id="quick-post-input" rows="3" placeholder="Escreva sua publicação..." dir="ltr"></textarea>
+        <textarea id="quick-post-input" rows="3" placeholder="Escreva sua publicação..."></textarea>
         <div style="display:flex; gap:8px; justify-content:flex-end;">
           <button onclick="closeQuickCreateModal()">Cancelar</button>
           <button class="btn-primary" onclick="submitQuickPost()">Publicar</button>
@@ -445,16 +387,9 @@
   <div class="container">
 
     <!-- LOADING VIEW -->
-    <div id="view-loading" class="card" style="text-align: center; padding: 30px; max-width: 480px; margin: 40px auto;">
-      <h3 style="margin-bottom: 16px; color: #1a73e8;">🔄 A carregar o Arnos v3.0 BETA 1...</h3>
-      <div style="background: #f8f9fa; border: 1px solid #dadce0; border-radius: 6px; padding: 12px; margin-bottom: 16px;">
-        <div id="step-users" class="loading-step-item"><span>⏳</span> 👤 <strong>Contas e Perfis:</strong> A carregar utilizadores...</div>
-        <div id="step-posts" class="loading-step-item"><span>⏳</span> 📝 <strong>Feed de Publicações:</strong> A obter posts recentes...</div>
-        <div id="step-market" class="loading-step-item"><span>⏳</span> 🛍️ <strong>Arnos Shop:</strong> A organizar a vitrine...</div>
-        <div id="step-messages" class="loading-step-item"><span>⏳</span> 💬 <strong>Mensagens & Chat:</strong> A sincronizar conversas...</div>
-        <div id="step-credits" class="loading-step-item"><span>⏳</span> 💳 <strong>Saldos & Permissões:</strong> A verificar créditos e conta arnos...</div>
-        <div id="step-security" class="loading-step-item"><span>⏳</span> 🛡️ <strong>Segurança & Moderação:</strong> A ativar filtro CVV 188...</div>
-      </div>
+    <div id="view-loading" class="card" style="text-align: center; padding: 30px; margin: 40px auto;">
+      <h3 style="margin-bottom: 10px; color: #25f4ee;">🔄 Carregando Arnos v3.0 BETA 1...</h3>
+      <p style="font-size: 13px; color: #a1a1aa;">Sincronizando For You, perfis e mensagens.</p>
     </div>
 
     <!-- AUTH VIEW (TIKTOK STYLE) -->
@@ -474,11 +409,11 @@
         <p style="font-size: 11px; color: #a1a1aa; text-align: center; margin-bottom: 12px;">Foto de perfil (Cloudinary em breve)</p>
 
         <label style="font-size:12px; font-weight:bold;">Nome de usuário</label>
-        <input type="text" id="signup-username" required placeholder="Ex: joaosilva" dir="ltr">
+        <input type="text" id="signup-username" required placeholder="Ex: joaosilva">
         <label style="font-size:12px; font-weight:bold;">Data de nascimento</label>
-        <input type="date" id="signup-birthdate" dir="ltr">
+        <input type="date" id="signup-birthdate">
         <label style="font-size:12px; font-weight:bold;">Senha</label>
-        <input type="password" id="signup-password" required placeholder="Crie uma senha" dir="ltr">
+        <input type="password" id="signup-password" required placeholder="Crie uma senha">
         <button type="submit" class="tiktok-submit-btn" style="margin-top: 6px;">Criar conta</button>
         <p style="text-align: center; font-size: 13px; margin-top: 16px; color: #a1a1aa;">
           Já tem conta? <a href="#" onclick="toggleAuth('login')" style="color: #25f4ee; font-weight: bold;">Entrar em conta</a>
@@ -487,9 +422,9 @@
 
       <form id="form-login" onsubmit="handleLogin(event)" class="hidden">
         <label style="font-size:12px; font-weight:bold;">Nome de usuário</label>
-        <input type="text" id="login-username" required placeholder="Ex: joaosilva" dir="ltr">
+        <input type="text" id="login-username" required placeholder="Ex: joaosilva">
         <label style="font-size:12px; font-weight:bold;">Senha</label>
-        <input type="password" id="login-password" required placeholder="Sua senha" dir="ltr">
+        <input type="password" id="login-password" required placeholder="Sua senha">
         <button type="submit" class="tiktok-submit-btn" style="margin-top: 6px;">Entrar em conta</button>
         <p style="text-align: center; font-size: 13px; margin-top: 16px; color: #a1a1aa;">
           Não tem conta? <a href="#" onclick="toggleAuth('signup')" style="color: #25f4ee; font-weight: bold;">Criar conta</a>
@@ -497,29 +432,21 @@
       </form>
     </div>
 
-    <!-- FEED VIEW (FOR YOU TIKTOK + FEED CLÁSSICO COMPLETO) -->
+    <!-- FEED VIEW (APENAS FOR YOU ESTILO TIKTOK) -->
     <div id="view-feed" class="hidden">
       <div id="post-support-banner" class="help-banner hidden">
         <strong>💛 Olá, você não está sozinho.</strong><br>
-        Se está a passar por um momento difícil ou precisa de falar com alguém, ligue para o <strong>188</strong> (CVV).
+        Se está a passar por um momento difícil, ligue para o <strong>188</strong> (CVV).
       </div>
 
-      <div id="search-results-section" class="card hidden" style="border: 2px dashed #1a73e8;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-          <h3 style="font-size: 16px; color: #1a73e8;">🔍 Resultados: "<span id="search-query-display"></span>"</h3>
+      <div id="search-results-section" class="card hidden" style="border: 1px dashed #25f4ee;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 style="font-size: 15px; color: #25f4ee;">🔍 Resultados: "<span id="search-query-display"></span>"</h3>
           <button onclick="clearGlobalSearch()" style="padding:4px 10px; font-size:11px;">✕ Limpar</button>
         </div>
-        <div class="tabs">
-          <button id="search-tab-posts" class="tab-btn active" onclick="switchSearchTab('posts')">📝 Posts (<span id="count-search-posts">0</span>)</button>
-          <button id="search-tab-profiles" class="tab-btn" onclick="switchSearchTab('profiles')">👤 Perfis (<span id="count-search-profiles">0</span>)</button>
-          <button id="search-tab-shop" class="tab-btn" onclick="switchSearchTab('shop')">🛍️ Shop (<span id="count-search-shop">0</span>)</button>
-        </div>
         <div id="search-content-posts"></div>
-        <div id="search-content-profiles" class="hidden"></div>
-        <div id="search-content-shop" class="hidden"></div>
       </div>
 
-      <!-- FOR YOU ESTILO TIKTOK -->
       <div class="fyp-feed-shell">
         <div id="fyp-scroll-container" class="fyp-scroll"></div>
         <div class="fyp-rail">
@@ -528,191 +455,76 @@
           <button class="fyp-action" onclick="openModDiscontinuedSettingsModal()" title="Configurações">⚙️</button>
         </div>
       </div>
-
-      <div class="card" id="create-post-card">
-        <h3 style="font-size: 15px; margin-bottom: 8px;">Criar uma publicação</h3>
-        <textarea id="post-input" rows="3" placeholder="No que estás a pensar?" dir="ltr"></textarea>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
-          <button class="btn-primary" type="button" onclick="toggleMemePicker('post')" style="padding:4px 10px; font-size:11px;">🎭 Adicionar Meme</button>
-          <span id="post-selected-meme-tag" style="font-size:11px; color:#1a73e8; font-weight:bold;"></span>
-        </div>
-        <div id="post-meme-picker" class="meme-picker-grid hidden"></div>
-        <label style="font-size: 12px; font-weight: bold; display: block; margin-top: 6px;">Adicionar Foto ao Post (Opcional)</label>
-        <input type="file" id="post-image-file" accept="image/*" style="margin-bottom: 8px;">
-        <div id="post-img-preview" style="margin-bottom: 12px;"></div>
-        <button onclick="submitPost()" class="btn-primary">Publicar</button>
-      </div>
-      <div id="feed-list"></div>
     </div>
 
     <!-- GROUPS VIEW -->
     <div id="view-groups" class="hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
-        <h2>👥 Comunidades e Grupos</h2>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
+        <h2>👥 Grupos</h2>
         <button class="btn-primary" onclick="openCreateGroupModal()">+ Criar Grupo</button>
       </div>
-      <input type="text" id="groups-search-input" placeholder="Pesquisar grupos..." oninput="filterGroups(this.value)" dir="ltr">
       <div id="groups-list"></div>
-    </div>
-
-    <!-- GROUP DETAIL VIEW -->
-    <div id="view-group-detail" class="hidden">
-      <button onclick="navigateTo('groups')" style="margin-bottom: 12px;">← Voltar para Grupos</button>
-      <div class="card" id="group-header-card">
-        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 16px;">
-            <div id="group-detail-avatar"></div>
-            <div>
-              <h2 id="group-detail-name"></h2>
-              <p style="font-size: 13px; color: #70757a;" id="group-detail-owner"></p>
-              <p style="font-size: 13px; margin-top: 4px;" id="group-detail-bio"></p>
-            </div>
-          </div>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn-primary" onclick="openGroupMembersModal()">👥 Ver Membros</button>
-            <button id="group-requests-btn" class="btn-success hidden" onclick="openGroupRequestsModal()">📥 Solicitações (<span id="group-requests-count">0</span>)</button>
-            <button id="group-edit-bio-btn" class="btn-primary hidden" onclick="openEditGroupBioModal()">✏️ Editar Grupo</button>
-            <button id="group-delete-btn" class="btn-danger hidden" onclick="deleteCurrentGroup()">🗑️ Apagar Grupo</button>
-            <button id="group-join-leave-btn" onclick="toggleJoinCurrentGroup()"></button>
-          </div>
-        </div>
-      </div>
-      <div class="card" id="group-post-box">
-        <h3 style="font-size: 15px; margin-bottom: 8px;">Publicar no Grupo</h3>
-        <textarea id="group-post-input" rows="3" placeholder="Escreva algo para o grupo..." dir="ltr"></textarea>
-        <div style="display:flex; gap:8px; align-items:center; margin-bottom:8px;">
-          <button class="btn-primary" type="button" onclick="toggleMemePicker('grouppost')" style="padding:4px 10px; font-size:11px;">🎭 Meme</button>
-          <span id="grouppost-selected-meme-tag" style="font-size:11px; color:#1a73e8; font-weight:bold;"></span>
-        </div>
-        <div id="grouppost-meme-picker" class="meme-picker-grid hidden"></div>
-        <button onclick="submitGroupPost()" class="btn-primary">Publicar no Grupo</button>
-      </div>
-      <div id="group-posts-list"></div>
     </div>
 
     <!-- MODS VIEW -->
     <div id="view-mods" class="hidden">
       <div class="card">
-        <h2>🧩 Central de Mods & Personalização</h2>
-        <div style="display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap;">
-          <input type="text" id="mod-code-search-input" placeholder="Digite o código do mod" dir="ltr" style="margin-bottom:0; flex:1;">
-          <button class="btn-primary" onclick="loadModByCode()">Carregar Mod por Código</button>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h2>🧩 Mods</h2>
+          <button class="btn-purple" onclick="openCreateModModal()">+ Criar Mod</button>
         </div>
-      </div>
-      <div class="card">
-        <h3>Meus Mods (Instalados)</h3>
-        <div id="installed-mods-container" style="margin-top: 10px;"></div>
-      </div>
-      <div id="my-created-mods-card" class="card hidden">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
-          <h3>🎨 Meus Mods Criados (Desenvolvedor)</h3>
-          <button class="btn-purple" onclick="openCreateModModal()">+ Criar Mod (Em Blocos)</button>
-        </div>
-        <div id="created-mods-container"></div>
+        <div id="installed-mods-container"></div>
       </div>
     </div>
 
-    <!-- ADMIN PANEL VIEW -->
+    <!-- ADMIN VIEW -->
     <div id="view-admin" class="hidden">
-      <div class="card" style="border: 2px solid #d93025; background: #fff5f5;">
-        <h2 style="color: #d93025; margin-bottom: 12px;">⚙️ Painel Administrativo Arnos</h2>
-        <div style="background: #fff; padding: 16px; border-radius: 6px; border: 1px solid #dadce0; margin-bottom: 16px;">
-          <h3 style="font-size: 14px; margin-bottom: 8px;">📢 Enviar Notificação Global para Todos</h3>
-          <input type="text" id="adm-notif-text" placeholder="Texto da notificação" dir="ltr">
-          <input type="text" id="adm-notif-img" placeholder="Link de imagem opcional" dir="ltr">
-          <button class="btn-primary" onclick="adminSendGlobalNotification()" style="width: 100%;">Enviar Notificação</button>
-          <div id="adm-sent-notifications-history" style="max-height: 180px; overflow-y: auto; margin-top:10px;"></div>
-        </div>
-        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-bottom: 16px;">
-          <div class="card" style="margin:0;"><span>Utilizadores</span><h3 id="adm-total-users">0</h3></div>
-          <div class="card" style="margin:0;"><span>Publicações</span><h3 id="adm-total-posts">0</h3></div>
-          <div class="card" style="margin:0;"><span>Produtos</span><h3 id="adm-total-products">0</h3></div>
-        </div>
-        <div class="card"><h3>👨‍💻 Solicitações de Devs</h3><div id="adm-dev-requests-list"></div></div>
-        <div class="card">
-          <h3>💳 Adicionar Créditos</h3>
-          <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <input type="text" id="adm-target-user" placeholder="Utilizador" dir="ltr" style="flex:1; margin-bottom:0;">
-            <input type="number" id="adm-credit-amount" step="0.50" placeholder="Valor" dir="ltr" style="width:120px; margin-bottom:0;">
-            <button class="btn-success" onclick="adminAddCredits()">Adicionar</button>
-          </div>
-        </div>
-        <div class="card"><h3>🗑️ Moderação Global de Posts</h3><div id="adm-posts-moderation-list"></div></div>
+      <div class="card">
+        <h2>⚙️ Painel ADM</h2>
+        <p id="adm-summary" style="font-size:13px; color:#a1a1aa;"></p>
       </div>
     </div>
 
-    <!-- ARNOS SHOP VIEW -->
+    <!-- MARKETPLACE VIEW -->
     <div id="view-marketplace" class="hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px;">
         <h2>🛍️ Arnos Shop</h2>
-        <button class="btn-primary" onclick="openCreateProductModal()">+ Criar Produto</button>
+        <button class="btn-primary" onclick="openCreateProductModal()">+ Produto</button>
       </div>
       <div id="marketplace-list"></div>
     </div>
 
     <!-- MESSAGES VIEW -->
     <div id="view-messages" class="hidden">
-      <h2 style="margin-bottom: 12px;">Mensagens / Arnos Shop</h2>
-      <div class="tabs">
-        <button id="msg-tab-profile" class="tab-btn active" onclick="switchMsgTab('profile')">Mensagens de Perfis</button>
-        <button id="msg-tab-marketplace" class="tab-btn" onclick="switchMsgTab('marketplace')">Mensagens do Arnos Shop</button>
-      </div>
+      <h2 style="margin-bottom:12px;">Mensagens</h2>
       <div id="messages-conversations-list"></div>
-      <div id="messages-chat-view" class="hidden">
-        <button onclick="closeChatView()" style="margin-bottom: 12px;">← Voltar para Conversas</button>
-        <h3 id="chat-title" style="margin-bottom: 8px;"></h3>
-        <div id="chat-bubbles" class="chat-container"></div>
-        <div id="chat-meme-picker" class="meme-picker-grid hidden"></div>
-        <div style="display: flex; gap: 8px; align-items: center;">
-          <button class="btn-primary" type="button" onclick="toggleMemePicker('chat')">🎭 Meme</button>
-          <input type="text" id="chat-input" placeholder="Escreva uma mensagem..." dir="ltr" style="margin-bottom:0; flex:1;">
-          <button class="btn-primary" onclick="sendChatMessage()">Enviar</button>
-        </div>
-      </div>
     </div>
 
     <!-- PROFILE VIEW -->
     <div id="view-profile" class="hidden">
-      <div id="profile-deposit-card" class="card hidden" style="text-align: center;">
-        <div class="credits-display" style="margin-bottom: 12px;">💳 <span id="profile-main-credits">0.00</span></div>
-        <button class="btn-success" onclick="depositAllPendingCredits()" style="width: 100%; max-width: 320px;">Depositar Créditos dos Posts e Arnos Shop</button>
-        <p style="font-size: 13px; color: #5f6368; margin-top: 8px;">Total pendente: <strong>R$ <span id="profile-pending-total">0.00</span></strong></p>
-      </div>
-
-      <div class="card profile-header tiktok-profile-banner">
-        <div style="display: flex; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; gap: 12px;">
-          <div style="display: flex; align-items: center; gap: 14px; flex: 1; min-width: 240px;">
+      <div class="card tiktok-profile-banner">
+        <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
+          <div style="display:flex; align-items:center; gap:14px;">
             <div id="profile-avatar-container"></div>
             <div>
-              <h2 id="profile-name-display" style="display: flex; align-items: center; gap: 4px; font-size: 18px; flex-wrap: wrap;"></h2>
-              <p style="font-size: 13px; margin-top: 2px;" id="profile-stats-summary"></p>
-              <p style="font-size: 13px; margin-top: 6px;" id="profile-bio-display"></p>
+              <h2 id="profile-name-display" style="font-size:20px; display:flex; align-items:center; gap:4px; flex-wrap:wrap;"></h2>
+              <p id="profile-stats-summary" style="font-size:13px; color:#a1a1aa;"></p>
+              <p id="profile-bio-display" style="font-size:13px; margin-top:4px;"></p>
             </div>
           </div>
-          <div id="profile-action-btn-area" style="display: flex; gap: 6px; flex-wrap: wrap;"></div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button id="profile-more-info-btn" class="btn-primary" onclick="openUserMoreInfoModal(currentProfileUsername)">Mais informações</button>
+            <div id="profile-action-btn-area" style="display:flex; gap:6px;"></div>
+          </div>
         </div>
       </div>
 
-      <div class="tabs">
-        <button id="profile-tab-posts" class="tab-btn active" onclick="switchProfileTab('posts')">Publicações</button>
-        <button id="profile-tab-followers" class="tab-btn" onclick="switchProfileTab('followers')">Seguidores</button>
-        <button id="profile-tab-following" class="tab-btn" onclick="switchProfileTab('following')">A Seguir</button>
-        <button id="profile-tab-vitrine" class="tab-btn" onclick="switchProfileTab('vitrine')">Arnos Shop (Vitrine)</button>
-        <button id="profile-tab-analytics" class="tab-btn" onclick="switchProfileTab('analytics')">📊 Desempenho & Virais</button>
+      <div id="profile-deposit-card" class="card hidden" style="text-align:center;">
+        <div class="credits-display" style="margin-bottom:10px;">💳 <span id="profile-main-credits">0.00</span></div>
+        <button class="btn-success" onclick="depositAllPendingCredits()">Depositar Créditos Pendentes (R$ <span id="profile-pending-total">0.00</span>)</button>
       </div>
 
-      <div id="profile-blocked-message" class="card hidden" style="color:#d93025; text-align:center; font-weight:bold;"></div>
       <div id="profile-posts-list"></div>
-      <div id="profile-followers-list" class="hidden"></div>
-      <div id="profile-following-list" class="hidden"></div>
-      <div id="profile-vitrine-list" class="hidden"></div>
-      <div id="profile-analytics-list" class="hidden">
-        <div class="card"><h3>📅 Calendário de Ganhos & Viralização</h3><div id="calendar-grid-container" class="calendar-grid"></div></div>
-        <div class="card">
-          <h3>🏆 Top Posts e Rendimentos</h3>
-          <table class="stats-table"><thead><tr><th>Texto</th><th>Interações</th><th>Total</th></tr></thead><tbody id="top-posts-table-body"></tbody></table>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -724,168 +536,100 @@
     <button class="dock-btn" onclick="openModDiscontinuedSettingsModal()">⚙️<span>Config.</span></button>
   </nav>
 
-  <!-- MODAIS ORIGINAIS (CONFIGURAÇÕES, MODS, GRUPOS, POST, PRODUTO, MSG) -->
+  <!-- MODAIS AUXILIARES -->
   <div id="modal-settings" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header"><h3>⚙️ Configurações do Perfil</h3><button onclick="closeSettingsModal()">✕</button></div>
       <div class="modal-body">
-        <label style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom:10px;">
+        <label style="font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:10px;">
           <input type="checkbox" id="chk-dynamic-theme" onchange="toggleDynamicThemeSetting(this.checked)"> Ativar Fundo Dinâmico Arnos
         </label>
-        <label style="font-size: 13px; display: flex; align-items: center; gap: 6px; margin-bottom: 12px;">
-          <input type="checkbox" id="chk-hide-following" onchange="toggleHideFollowingSetting(this.checked)"> Ocultar listas de seguidores/seguindo
-        </label>
-        <textarea id="profile-bio-input" rows="2" placeholder="Escreva algo sobre si..." dir="ltr"></textarea>
+        <textarea id="profile-bio-input" rows="2" placeholder="Escreva algo sobre si..."></textarea>
         <button class="btn-primary" onclick="saveProfileBio()">Guardar Bio</button>
-        <hr style="margin: 14px 0;">
-        <input type="file" id="profile-avatar-file" accept="image/*">
-        <button class="btn-primary" onclick="saveProfileAvatar()">Guardar Foto de Perfil</button>
-        <hr style="margin: 14px 0;">
-        <button class="btn-purple" onclick="openAdvancedSettingsModal()" style="width: 100%;">⚙️ Configurações Avançadas</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-advanced-settings" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header"><h3>🛠️ Configurações Avançadas</h3><button onclick="closeAdvancedSettingsModal()">✕</button></div>
-      <div class="modal-body">
-        <input type="text" id="adv-mod-id-input" placeholder="ID do mod" dir="ltr">
-        <button class="btn-primary" onclick="loadModFromAdvancedSettings()" style="width: 100%;">Carregar Mod</button>
-        <hr style="margin: 14px 0;">
-        <button class="btn-purple" onclick="requestDevAccess()" style="width: 100%;">👨‍💻 Solicitar Entrada na Lista de Devs</button>
-        <div id="dev-status-notice" style="margin-top: 10px; font-size: 12px; color: #137333; font-weight: bold;"></div>
       </div>
     </div>
   </div>
 
   <div id="modal-create-mod" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header"><h3 id="mod-modal-title">🧩 Criador de Mod</h3><button onclick="closeCreateModModal()">✕</button></div>
+      <div class="modal-header"><h3>🧩 Criador de Mod</h3><button onclick="closeCreateModModal()">✕</button></div>
       <div class="modal-body">
-        <input type="hidden" id="mod-editing-id" value="">
-        <input type="text" id="mod-create-code" placeholder="Código / ID do Mod *" dir="ltr">
-        <input type="text" id="mod-create-name" placeholder="Nome do Mod *" dir="ltr">
-        <div style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:12px;">
-          <button type="button" class="btn-primary" style="font-size:11px; padding:4px 8px; background:#00897b;" onclick="addScratchBlock('whenSceneStarts')">🟢 Cena Logo</button>
-          <button type="button" class="btn-primary" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('createButton')">🔘 Criar Botão</button>
-          <button type="button" class="btn-primary" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('clickButtonEvent')">⚡ Evento Botão</button>
-          <button type="button" class="btn-success" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('actionGoogleToast')">💬 Aviso</button>
-          <button type="button" class="btn-success" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('actionOpenUrl')">🌐 Abrir URL</button>
-          <button type="button" class="btn-purple" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('btnAnimCustom')">🎬 Animação</button>
-          <button type="button" class="btn-purple" style="font-size:11px; padding:4px 8px;" onclick="addScratchBlock('snowEffect')">❄️ Neve</button>
-        </div>
-        <div id="scratch-blocks-container" style="background:#f8f9fa; border:1px solid #dadce0; border-radius:8px; padding:10px; min-height:90px; margin-bottom:12px;"></div>
-        <button onclick="saveCreatedMod()" class="btn-success" style="width: 100%;">Salvar & Publicar Mod</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-animation-studio" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header"><h3>🎬 Estúdio de Animação</h3><button onclick="closeAnimationStudioModal()">✕</button></div>
-      <div class="modal-body">
-        <div style="text-align:center; margin-bottom:12px;"><button id="anim-test-preview-btn" onclick="triggerPreviewAnimation()">✨ Testar</button></div>
-        <div id="animation-frames-container"></div>
-        <button type="button" class="btn-purple" onclick="addAnimationFrame()" style="width:100%; margin-bottom:10px;">+ Próximo Quadro</button>
-        <input type="text" id="anim-studio-name" placeholder="Nome da animação *" dir="ltr">
-        <button class="btn-success" onclick="saveCustomAnimationFromStudio()" style="width:100%;">Salvar Animação</button>
+        <input type="text" id="mod-create-code" placeholder="Código / ID do Mod *">
+        <input type="text" id="mod-create-name" placeholder="Nome do Mod *">
+        <div id="scratch-blocks-container"></div>
+        <button onclick="saveCreatedMod()" class="btn-success" style="width:100%;">Salvar & Publicar Mod</button>
       </div>
     </div>
   </div>
 
   <div id="modal-create-group" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header"><h3>Criar Novo Grupo</h3><button onclick="closeCreateGroupModal()">✕</button></div>
+      <div class="modal-header"><h3>Criar Grupo</h3><button onclick="closeCreateGroupModal()">✕</button></div>
       <div class="modal-body">
-        <input type="text" id="group-create-name" required placeholder="Nome do Grupo *" dir="ltr">
-        <textarea id="group-create-bio" rows="2" placeholder="Bio" dir="ltr"></textarea>
-        <label style="font-size:13px; display:flex; gap:6px; margin-bottom:8px;"><input type="checkbox" id="group-create-private"> 🔒 Grupo Privado</label>
-        <input type="file" id="group-create-file" accept="image/*">
-        <div id="group-img-preview"></div>
-        <button onclick="submitCreateGroup()" class="btn-primary" style="width: 100%;">Criar Grupo</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-edit-group-bio" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header"><h3>Editar Grupo</h3><button onclick="closeEditGroupBioModal()">✕</button></div>
-      <div class="modal-body">
-        <textarea id="group-edit-bio-input" rows="3" dir="ltr"></textarea>
-        <label style="font-size:13px; display:flex; gap:6px; margin-bottom:8px;"><input type="checkbox" id="group-edit-private"> 🔒 Grupo Privado</label>
-        <button onclick="saveGroupBio()" class="btn-primary" style="width: 100%;">Guardar</button>
-      </div>
-    </div>
-  </div>
-
-  <div id="modal-group-members" class="modal-overlay hidden">
-    <div class="modal-card"><div class="modal-header"><h3>Membros</h3><button onclick="closeGroupMembersModal()">✕</button></div><div class="modal-body" id="group-members-list-container"></div></div>
-  </div>
-
-  <div id="modal-group-requests" class="modal-overlay hidden">
-    <div class="modal-card"><div class="modal-header"><h3>Solicitações</h3><button onclick="closeGroupRequestsModal()">✕</button></div><div class="modal-body" id="group-requests-list-container"></div></div>
-  </div>
-
-  <!-- MODAL: VISUALIZAR POST + POP-UP DE COMENTÁRIOS COM CURTIR & RESPONDER -->
-  <div id="modal-view-post" class="modal-overlay hidden">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div style="display:flex; align-items:center; gap:8px;">
-          <div id="modal-post-avatar"></div>
-          <div>
-            <h4 id="modal-post-author" style="margin:0; color:#1a73e8;"></h4>
-            <span id="modal-post-date" style="font-size:11px; color:#70757a;"></span>
-          </div>
-        </div>
-        <button class="btn-danger" onclick="closePostModal()">Fechar</button>
-      </div>
-      <div class="modal-body">
-        <div id="modal-post-content" style="font-size:15px; margin-bottom:12px; white-space:pre-wrap;"></div>
-        <div id="modal-post-image-container"></div>
-        <div style="display:flex; align-items:center; gap:12px; margin-top:12px; padding-top:8px; border-top:1px solid #eee;">
-          <button id="modal-post-like-btn" class="btn-primary">❤️ Curtir</button>
-          <span style="font-size:13px;">💬 <strong id="modal-post-comments-count">0</strong></span>
-          <span style="font-size:13px; color:#1a73e8; margin-left:auto;">👁️ <span id="modal-post-views-count">0</span></span>
-        </div>
-        <div class="comments-section" style="margin-top:14px;">
-          <div id="modal-replying-banner" class="hidden" style="font-size:12px; color:#1a73e8; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
-            <span id="modal-replying-label"></span>
-            <button type="button" onclick="cancelCommentReply()" style="padding:2px 8px; font-size:11px;">Cancelar resposta</button>
-          </div>
-          <div id="modal-comment-meme-picker" class="meme-picker-grid hidden"></div>
-          <div style="display:flex; gap:6px; margin-bottom:12px; align-items:center;">
-            <button class="btn-primary" type="button" onclick="toggleMemePicker('comment')" style="padding:4px 8px; font-size:11px;">🎭 Meme</button>
-            <input type="text" id="modal-comment-input" placeholder="Escreva um comentário..." dir="ltr" style="margin-bottom:0; flex:1;">
-            <button class="btn-primary" id="modal-btn-send-comment">Enviar</button>
-          </div>
-          <div id="modal-comments-list"></div>
-        </div>
+        <input type="text" id="group-create-name" placeholder="Nome do Grupo *">
+        <textarea id="group-create-bio" rows="2" placeholder="Bio"></textarea>
+        <button onclick="submitCreateGroup()" class="btn-primary" style="width:100%;">Criar Grupo</button>
       </div>
     </div>
   </div>
 
   <div id="modal-product" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header"><h3>Publicar no Arnos Shop</h3><button onclick="closeProductModal()">✕</button></div>
+      <div class="modal-header"><h3>Publicar Produto</h3><button onclick="closeProductModal()">✕</button></div>
       <div class="modal-body">
-        <input type="text" id="prod-name" required placeholder="Nome do Produto *" dir="ltr">
-        <input type="number" id="prod-price" step="0.01" required placeholder="Preço *" dir="ltr">
-        <textarea id="prod-desc" rows="3" placeholder="Descrição" dir="ltr"></textarea>
-        <input type="file" id="prod-image-file" accept="image/*">
-        <div id="prod-img-preview"></div>
-        <button onclick="saveProduct()" class="btn-primary" style="width: 100%;">Publicar</button>
+        <input type="text" id="prod-name" placeholder="Nome do Produto *">
+        <input type="number" id="prod-price" step="0.01" placeholder="Preço *">
+        <textarea id="prod-desc" rows="3" placeholder="Descrição"></textarea>
+        <button onclick="saveProduct()" class="btn-primary" style="width:100%;">Publicar</button>
       </div>
     </div>
   </div>
 
   <div id="modal-direct-msg" class="modal-overlay hidden">
     <div class="modal-card">
-      <div class="modal-header"><h3 id="modal-msg-target-name">Enviar Mensagem</h3><button onclick="closeDirectMsgModal()">✕</button></div>
+      <div class="modal-header"><h3>Enviar Mensagem</h3><button onclick="closeDirectMsgModal()">✕</button></div>
       <div class="modal-body">
         <input type="hidden" id="direct-msg-target-username">
-        <textarea id="direct-msg-text" rows="4" placeholder="Escreva sua mensagem..." dir="ltr"></textarea>
-        <button onclick="sendDirectMessageFromProfile()" class="btn-primary" style="width: 100%;">Enviar</button>
+        <textarea id="direct-msg-text" rows="4" placeholder="Escreva sua mensagem..."></textarea>
+        <button onclick="sendDirectMessageFromProfile()" class="btn-primary" style="width:100%;">Enviar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: VISUALIZAR POST + COMENTÁRIOS & RESPOSTAS -->
+  <div id="modal-view-post" class="modal-overlay hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <div id="modal-post-avatar"></div>
+          <div>
+            <h4 id="modal-post-author" style="margin:0; color:#ffffff;"></h4>
+            <span id="modal-post-date" style="font-size:11px; color:#a1a1aa;"></span>
+          </div>
+        </div>
+        <button class="btn-danger" onclick="closePostModal()">Fechar</button>
+      </div>
+      <div class="modal-body">
+        <div id="modal-post-content" style="font-size:15px; margin-bottom:10px; white-space:pre-wrap; overflow-wrap:anywhere;"></div>
+        <div id="modal-post-image-container"></div>
+        <div style="display:flex; align-items:center; gap:12px; margin-top:10px; padding-top:8px; border-top:1px solid #27272a;">
+          <button id="modal-post-like-btn" class="btn-primary">❤️ Curtir</button>
+          <span style="font-size:13px;">💬 <strong id="modal-post-comments-count">0</strong></span>
+          <span style="font-size:13px; color:#25f4ee; margin-left:auto;">👁️ <span id="modal-post-views-count">0</span></span>
+        </div>
+        <div class="comments-section">
+          <div id="modal-replying-banner" class="hidden" style="font-size:12px; color:#25f4ee; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center;">
+            <span id="modal-replying-label"></span>
+            <button type="button" onclick="cancelCommentReply()" style="padding:2px 8px; font-size:11px;">Cancelar</button>
+          </div>
+          <div id="modal-comment-meme-picker" class="meme-picker-grid hidden"></div>
+          <div style="display:flex; gap:6px; margin-bottom:12px; align-items:center;">
+            <button class="btn-primary" type="button" onclick="toggleMemePicker('comment')" style="padding:6px 10px; font-size:11px;">🎭 Meme</button>
+            <input type="text" id="modal-comment-input" placeholder="Escreva um comentário..." style="margin-bottom:0; flex:1;">
+            <button class="btn-primary" id="modal-btn-send-comment">Enviar</button>
+          </div>
+          <div id="modal-comments-list"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -897,8 +641,8 @@
     import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'arnos-app';
-    const firebaseConfig = typeof __firebase_config !== 'undefined' 
-      ? JSON.parse(__firebase_config) 
+    const firebaseConfig = typeof __firebase_config !== 'undefined'
+      ? JSON.parse(__firebase_config)
       : {
           apiKey: "AIzaSyCxFcZGxHBILooE1U_UsySdzPU_lCyt2Bw",
           authDomain: "sitefjrebase.firebaseapp.com",
@@ -913,44 +657,160 @@
     const db = getFirestore(app);
 
     const MEMES_LIST = [
-      { id: 'doge', url: 'https://i.imgflip.com/4t0m5.jpg' },
-      { id: 'stonks', url: 'https://i.imgflip.com/30b1gx.jpg' },
-      { id: 'cat_vibing', url: 'https://i.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.webp' },
-      { id: 'pikachu', url: 'https://i.imgflip.com/26am.jpg' },
-      { id: 'fine_dog', url: 'https://i.imgflip.com/261o3j.jpg' },
-      { id: 'drake', url: 'https://i.imgflip.com/1g8my4.jpg' },
-      { id: 'brain', url: 'https://i.imgflip.com/1jwhrq.jpg' },
-      { id: 'chad', url: 'https://i.imgflip.com/589yap.png' }
+      { id: 'doge', name: 'Doge', url: 'https://i.imgflip.com/4t0m5.jpg' },
+      { id: 'stonks', name: 'Stonks', url: 'https://i.imgflip.com/30b1gx.jpg' },
+      { id: 'cat_vibing', name: 'Cat Vibing', url: 'https://i.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.webp' },
+      { id: 'pikachu', name: 'Pikachu', url: 'https://i.imgflip.com/26am.jpg' },
+      { id: 'fine_dog', name: 'Fine Dog', url: 'https://i.imgflip.com/261o3j.jpg' },
+      { id: 'drake', name: 'Drake', url: 'https://i.imgflip.com/1g8my4.jpg' },
+      { id: 'brain', name: 'Brain', url: 'https://i.imgflip.com/1jwhrq.jpg' },
+      { id: 'chad', name: 'Chad', url: 'https://i.imgflip.com/589yap.png' }
     ];
 
     let authUser = null, currentUserData = null, usersMap = {};
-    let postsList = [], productsList = [], messagesList = [], groupsList = [], groupPostsList = [], modsList = [], devRequestsList = [], notificationsList = [];
-    let activeGroupId = null, currentProfileUsername = null, activeOpenedPostId = null, replyingToCommentId = null;
-    let selectedPostImageBase64 = null, selectedQuickPostImageBase64 = null, selectedProductImageBase64 = null, selectedAvatarBase64 = null, selectedGroupImageFile = null;
-    let selectedPostMemeUrl = '', selectedQuickPostMemeUrl = '', selectedGroupPostMemeUrl = '', selectedGroupCommentMemeUrl = '', selectedChatMemeUrl = '', selectedCommentMemeUrl = '';
-    let activeChatKey = null, activeMsgSubTab = 'profile', currentSearchTab = 'posts', activeFypIndex = 0;
-
-    let modAnimationTimer = null, modSnowInterval = null, modClickSoundEnabled = false, activeModAnimationData = null, animationStudioFrames = [];
+    let postsList = [], productsList = [], messagesList = [], groupsList = [], modsList = [], notificationsList = [];
+    let currentProfileUsername = null, activeOpenedPostId = null, replyingToCommentId = null;
+    let selectedQuickPostImageBase64 = null, selectedAvatarBase64 = null, selectedQuickPostMemeUrl = '';
+    let activeFypIndex = 0, listenersAttached = false;
 
     const PRIVATE_FYP_KEY = 'arnos_v3_private_fyp_posts';
-    function getPrivateFypPosts() {
-      try { return JSON.parse(localStorage.getItem(PRIVATE_FYP_KEY) || '[]'); } catch { return []; }
-    }
-    function savePrivateFypPost(post) {
+    const getPrivateFypPosts = () => { try { return JSON.parse(localStorage.getItem(PRIVATE_FYP_KEY) || '[]'); } catch { return []; } };
+    const savePrivateFypPost = (post) => {
       const list = getPrivateFypPosts().filter(p => p.id !== post.id);
       list.unshift(post);
       localStorage.setItem(PRIVATE_FYP_KEY, JSON.stringify(list));
-    }
+    };
 
-    setTimeout(() => {
-      const splash = document.getElementById('arnos-beta3-splash');
-      if (splash) splash.classList.add('hide');
-    }, 1050);
+    setTimeout(() => document.getElementById('arnos-beta3-splash')?.classList.add('hide'), 900);
 
     window.openModDiscontinuedSettingsModal = () => document.getElementById('modal-mod-discontinued').classList.remove('hidden');
     window.closeModDiscontinuedSettingsModal = () => document.getElementById('modal-mod-discontinued').classList.add('hidden');
     window.openQuickCreateModal = () => document.getElementById('modal-quick-create-post').classList.remove('hidden');
     window.closeQuickCreateModal = () => document.getElementById('modal-quick-create-post').classList.add('hidden');
+    window.closeUserMoreInfoModal = () => document.getElementById('modal-user-more-info').classList.add('hidden');
+    window.closeUnknownModWarning = () => document.getElementById('modal-unknown-mod-warning').classList.add('hidden');
+    window.openNotificationsModal = () => { document.getElementById('modal-notifications').classList.remove('hidden'); renderNotificationsModalContent(); };
+    window.closeNotificationsModal = () => document.getElementById('modal-notifications').classList.add('hidden');
+    window.openSettingsModal = () => document.getElementById('modal-settings').classList.remove('hidden');
+    window.closeSettingsModal = () => document.getElementById('modal-settings').classList.add('hidden');
+    window.openCreateModModal = () => document.getElementById('modal-create-mod').classList.remove('hidden');
+    window.closeCreateModModal = () => document.getElementById('modal-create-mod').classList.add('hidden');
+    window.openCreateGroupModal = () => document.getElementById('modal-create-group').classList.remove('hidden');
+    window.closeCreateGroupModal = () => document.getElementById('modal-create-group').classList.add('hidden');
+    window.openProductModal = () => document.getElementById('modal-product').classList.remove('hidden');
+    window.closeProductModal = () => document.getElementById('modal-product').classList.add('hidden');
+    window.openDirectMsgModal = (t) => { document.getElementById('direct-msg-target-username').value = t; document.getElementById('modal-direct-msg').classList.remove('hidden'); };
+    window.closeDirectMsgModal = () => document.getElementById('modal-direct-msg').classList.add('hidden');
+    window.closePostModal = () => { activeOpenedPostId = null; document.getElementById('modal-view-post').classList.add('hidden'); };
+
+    const publicUsersColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'users');
+    const publicUserDoc = (u) => doc(db, 'artifacts', appId, 'public', 'data', 'users', u.toLowerCase());
+    const publicPostsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'posts');
+    const publicPostDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'posts', id);
+    const publicProductsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'products');
+    const publicMessagesColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'messages');
+    const publicGroupsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'groups');
+    const publicModsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'mods');
+    const publicNotificationsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'notifications');
+
+    function formatCreatedParts(isoOrDate) {
+      const d = new Date(isoOrDate || '2026-10-01T12:00:00Z');
+      if (isNaN(d.getTime())) return { day: '--', month: '--', year: '----', full: 'Data indisponível' };
+      const day = String(d.getDate()).padStart(2, '0');
+      const month = String(d.getMonth() + 1).padStart(2, '0');
+      const year = String(d.getFullYear());
+      return { day, month, year, full: `${day}/${month}/${year}` };
+    }
+
+    function buildRetrospective2027(username) {
+      const key = (username || '').toLowerCase();
+      const userObj = usersMap[key] || {};
+      const userPosts = postsList.filter(p => (p.author || '').toLowerCase() === key);
+      const localPosts = getPrivateFypPosts().filter(p => (p.author || '').toLowerCase() === key);
+      const allPosts = [...userPosts, ...localPosts];
+
+      const joinedParts = formatCreatedParts(userObj.createdAt || allPosts[allPosts.length - 1]?.timestamp || '2026-10-01T00:00:00Z');
+
+      const stickerCounts = {};
+      const stickerChrono = [];
+      allPosts.forEach(p => {
+        if (p.memeUrl) {
+          stickerCounts[p.memeUrl] = (stickerCounts[p.memeUrl] || 0) + 1;
+          stickerChrono.push({ url: p.memeUrl, ts: new Date(p.timestamp || 0).getTime() });
+        }
+        (p.comments || []).forEach(c => {
+          if ((c.author || '').toLowerCase() === key && c.memeUrl) {
+            stickerCounts[c.memeUrl] = (stickerCounts[c.memeUrl] || 0) + 1;
+            stickerChrono.push({ url: c.memeUrl, ts: new Date(c.timestamp || 0).getTime() });
+          }
+        });
+      });
+      stickerChrono.sort((a, b) => a.ts - b.ts);
+
+      const urlToName = (url) => MEMES_LIST.find(m => m.url === url)?.name || (url ? 'Figurinha Arnos' : 'Nenhuma');
+      const topStickerUrl = Object.entries(stickerCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+      const firstStickerUrl = stickerChrono[0]?.url || '';
+
+      const chatCounts = {};
+      messagesList.forEach(m => {
+        const sender = (m.sender || m.buyer || '').toLowerCase();
+        const receiver = (m.seller || '').toLowerCase();
+        if (sender === key && receiver && receiver !== key) chatCounts[receiver] = (chatCounts[receiver] || 0) + 1;
+        else if (receiver === key && sender && sender !== key) chatCounts[sender] = (chatCounts[sender] || 0) + 1;
+      });
+      const topChatUser = Object.entries(chatCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Nenhuma ainda';
+
+      return {
+        totalPosts: allPosts.length,
+        joinedText: joinedParts.full,
+        topSticker: topStickerUrl ? `${urlToName(topStickerUrl)} (${stickerCounts[topStickerUrl]}x)` : 'Nenhuma',
+        firstSticker: firstStickerUrl ? urlToName(firstStickerUrl) : 'Nenhuma',
+        topChatUser
+      };
+    }
+
+    window.openUserMoreInfoModal = function(username) {
+      const target = username || currentUserData?.username;
+      if (!target) return;
+      const key = target.toLowerCase();
+      const user = usersMap[key] || { username: target, bio: 'Sem biografia.' };
+      const created = formatCreatedParts(user.createdAt || '2026-10-01T12:00:00Z');
+      const retro = buildRetrospective2027(target);
+
+      document.getElementById('user-more-info-body').innerHTML = `
+        <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
+          ${renderAvatar(user, 'large')}
+          <div>
+            <h4 style="font-size:18px; margin-bottom:4px;">${escapeHtml(user.username)} ${renderBadges(user.username)}</h4>
+            <p style="font-size:13px; color:#d4d4d8; overflow-wrap:anywhere;">${escapeHtml(user.bio || 'Sem biografia.')}</p>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:12px; padding:12px;">
+          <div style="font-size:12px; color:#a1a1aa; margin-bottom:6px;">Criação da conta</div>
+          <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
+            <div class="retro-stat"><small>Dia</small><strong>${created.day}</strong></div>
+            <div class="retro-stat"><small>Mês</small><strong>${created.month}</strong></div>
+            <div class="retro-stat"><small>Ano</small><strong>${created.year}</strong></div>
+          </div>
+        </div>
+
+        <div class="retro-box">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:15px;">🎉 Retrospectiva 2027</strong>
+            <span class="beta3-chip" style="padding:2px 8px; font-size:10px;">ARNOS</span>
+          </div>
+          <div class="retro-grid">
+            <div class="retro-stat"><small>Posts criados no total</small><strong>${retro.totalPosts}</strong></div>
+            <div class="retro-stat"><small>Dia que entrou</small><strong>${retro.joinedText}</strong></div>
+            <div class="retro-stat"><small>Figurinha mais usada</small><strong>${escapeHtml(retro.topSticker)}</strong></div>
+            <div class="retro-stat"><small>Primeira figurinha</small><strong>${escapeHtml(retro.firstSticker)}</strong></div>
+            <div class="retro-stat" style="grid-column:span 2;"><small>Mais conversou no chat do Arnos</small><strong>${escapeHtml(retro.topChatUser)}</strong></div>
+          </div>
+        </div>
+      `;
+      document.getElementById('modal-user-more-info').classList.remove('hidden');
+    };
 
     document.getElementById('signup-avatar-file')?.addEventListener('change', (e) => {
       const file = e.target.files?.[0];
@@ -959,8 +819,7 @@
       reader.onload = (evt) => {
         selectedAvatarBase64 = evt.target.result;
         const img = document.getElementById('signup-avatar-preview');
-        img.src = selectedAvatarBase64;
-        img.style.display = 'block';
+        img.src = selectedAvatarBase64; img.style.display = 'block';
         document.getElementById('signup-avatar-placeholder').style.display = 'none';
       };
       reader.readAsDataURL(file);
@@ -972,7 +831,7 @@
       const reader = new FileReader();
       reader.onload = (evt) => {
         selectedQuickPostImageBase64 = evt.target.result;
-        document.getElementById('quick-post-img-preview').innerHTML = `<img src="${selectedQuickPostImageBase64}" style="max-width:100%; max-height:150px; border-radius:6px;">`;
+        document.getElementById('quick-post-img-preview').innerHTML = `<img src="${selectedQuickPostImageBase64}" style="max-width:100%; max-height:150px; border-radius:8px;">`;
       };
       reader.readAsDataURL(file);
     });
@@ -995,14 +854,12 @@
       savePrivateFypPost(localPost);
 
       document.getElementById('quick-post-input').value = '';
-      selectedQuickPostImageBase64 = null;
-      selectedQuickPostMemeUrl = '';
+      selectedQuickPostImageBase64 = null; selectedQuickPostMemeUrl = '';
       document.getElementById('quick-post-img-preview').innerHTML = '';
       document.getElementById('quick-post-selected-meme-tag').innerText = '';
       closeQuickCreateModal();
       activeFypIndex = 0;
       navigateTo('feed');
-      renderFypFeed();
     };
 
     function getFypPosts() {
@@ -1011,8 +868,8 @@
       const combined = [...priv, ...postsList];
       if (combined.length > 0) return combined;
       return [
-        { id: 'seed_1', author: 'arnos_oficial', content: 'Bem-vindo ao Arnos v3.0 BETA 1! Arraste para baixo para ver recomendações.', memeUrl: 'https://i.imgflip.com/30b1gx.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() },
-        { id: 'seed_2', author: 'lorenzo', content: 'Novo post na For You — teste curtir, comentar e responder.', memeUrl: 'https://i.imgflip.com/4t0m5.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() }
+        { id: 'seed_1', author: 'Arnos', content: 'Bem-vindo ao Arnos v3.0 BETA 1! Arraste para baixo para ver recomendações.', memeUrl: 'https://i.imgflip.com/30b1gx.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() },
+        { id: 'seed_2', author: 'Lorenzo', content: 'Novo post na For You — teste curtir, comentar e responder.', memeUrl: 'https://i.imgflip.com/4t0m5.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() }
       ];
     }
 
@@ -1028,8 +885,8 @@
             ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="">` : (p.memeUrl ? `<img src="${escapeHtml(p.memeUrl)}" alt="">` : `<div class="fyp-sticker">✨</div>`)}
           </div>
           <div class="fyp-meta">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
-              <strong style="cursor:pointer;" onclick="navigateTo('profile', '${escapeStr(p.author)}')">@${escapeHtml(p.author)}</strong>
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
+              <strong style="cursor:pointer; color:#25f4ee;" onclick="navigateTo('profile', '${escapeStr(p.author)}')">@${escapeHtml(p.author)}</strong>
               ${p.isPrivateToAuthor ? '<span style="font-size:10px; background:#fe2c55; padding:2px 7px; border-radius:999px;">Só você vê</span>' : '<span style="font-size:10px; background:rgba(37,244,238,0.2); color:#25f4ee; padding:2px 7px; border-radius:999px;">For You</span>'}
             </div>
             <p style="font-size:14px;">${escapeHtml(p.content || '')}</p>
@@ -1056,22 +913,17 @@
       const likes = post.likes || [];
       const comments = post.comments || [];
       const myUser = currentUserData?.username || '';
-      const liked = likes.includes(myUser);
-
-      const likeBtn = document.getElementById('fyp-like-btn');
-      likeBtn?.classList.toggle('liked', liked);
+      document.getElementById('fyp-like-btn')?.classList.toggle('liked', likes.includes(myUser));
       document.getElementById('fyp-like-count').innerText = likes.length;
-      const totalComments = comments.reduce((sum, c) => sum + 1 + (c.replies ? c.replies.length : 0), 0);
-      document.getElementById('fyp-comment-count').innerText = totalComments;
+      document.getElementById('fyp-comment-count').innerText = comments.reduce((s, c) => s + 1 + (c.replies ? c.replies.length : 0), 0);
     }
 
     window.fypToggleLike = async function() {
-      const list = getFypPosts();
-      const post = list[activeFypIndex];
+      const post = getFypPosts()[activeFypIndex];
       if (!post || !currentUserData) return;
       if (post.isPrivateToAuthor) {
-        post.likes = post.likes || [];
         const u = currentUserData.username;
+        post.likes = post.likes || [];
         post.likes = post.likes.includes(u) ? post.likes.filter(x => x !== u) : [...post.likes, u];
         savePrivateFypPost(post);
         updateFypRail();
@@ -1082,8 +934,7 @@
     };
 
     window.fypOpenComments = function() {
-      const list = getFypPosts();
-      const post = list[activeFypIndex];
+      const post = getFypPosts()[activeFypIndex];
       if (!post) return;
       if (post.isPrivateToAuthor) {
         activeOpenedPostId = post.id;
@@ -1097,7 +948,7 @@
 
     function renderPrivateFypModal(post) {
       document.getElementById('modal-post-avatar').innerHTML = renderAvatar(currentUserData, 'small');
-      document.getElementById('modal-post-author').innerHTML = escapeHtml(post.author);
+      document.getElementById('modal-post-author').innerText = post.author;
       document.getElementById('modal-post-date').innerText = 'Apenas você vê';
       document.getElementById('modal-post-content').innerText = post.content || '';
       document.getElementById('modal-post-image-container').innerHTML = post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" class="post-img">` : (post.memeUrl ? `<img src="${escapeHtml(post.memeUrl)}" class="meme-sticker">` : '');
@@ -1113,9 +964,7 @@
           const parent = post.comments.find(c => c.id === replyingToCommentId);
           if (parent) { parent.replies = parent.replies || []; parent.replies.push(entry); }
           cancelCommentReply();
-        } else {
-          post.comments.push(entry);
-        }
+        } else post.comments.push(entry);
         savePrivateFypPost(post);
         inp.value = '';
         renderPrivateFypModal(post);
@@ -1123,16 +972,13 @@
       };
     }
 
-    window.setReplyTarget = function(commentId, author) {
-      replyingToCommentId = commentId;
+    window.setReplyTarget = (id, author) => {
+      replyingToCommentId = id;
       document.getElementById('modal-replying-banner').classList.remove('hidden');
       document.getElementById('modal-replying-label').innerText = `Respondendo a @${author}`;
       document.getElementById('modal-comment-input').focus();
     };
-    window.cancelCommentReply = function() {
-      replyingToCommentId = null;
-      document.getElementById('modal-replying-banner').classList.add('hidden');
-    };
+    window.cancelCommentReply = () => { replyingToCommentId = null; document.getElementById('modal-replying-banner').classList.add('hidden'); };
 
     window.toggleCommentLike = async function(postId, commentId, isPrivateLocal = false) {
       const myUser = currentUserData?.username;
@@ -1160,204 +1006,47 @@
     function renderCommentsThreadList(comments, isPrivateLocal = false, localPost = null) {
       const container = document.getElementById('modal-comments-list');
       document.getElementById('modal-post-comments-count').innerText = comments.reduce((s, c) => s + 1 + (c.replies ? c.replies.length : 0), 0);
-      if (!comments.length) {
-        container.innerHTML = '<p style="color:#70757a; font-size:12px;">Nenhum comentário.</p>';
-        return;
-      }
+      if (!comments.length) { container.innerHTML = '<p style="color:#a1a1aa; font-size:12px;">Nenhum comentário.</p>'; return; }
       const myUser = currentUserData?.username || '';
       const pid = localPost ? localPost.id : activeOpenedPostId;
       container.innerHTML = comments.map(c => {
         const cLikes = c.likes || [];
-        const liked = cLikes.includes(myUser);
         return `
           <div class="comment-item">
             <div class="comment-header">
               <div><strong>${escapeHtml(c.author)}</strong> ${renderBadges(c.author)}</div>
-              <span style="font-size:10px; color:#70757a;">${new Date(c.timestamp || Date.now()).toLocaleTimeString()}</span>
+              <span style="font-size:10px; color:#a1a1aa;">${new Date(c.timestamp || Date.now()).toLocaleTimeString()}</span>
             </div>
-            <div>${c.text ? escapeHtml(c.text) : ''}</div>
+            <div>${escapeHtml(c.text || '')}</div>
             ${c.memeUrl ? `<img src="${escapeHtml(c.memeUrl)}" class="meme-sticker">` : ''}
-            <div style="display:flex; gap:10px; margin-top:6px; font-size:12px;">
-              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="toggleCommentLike('${pid}', '${c.id}', ${isPrivateLocal})">${liked ? '❤️' : '♡'} ${cLikes.length}</button>
-              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="setReplyTarget('${c.id}', '${escapeStr(c.author)}')">Responder</button>
+            <div style="display:flex; gap:8px; margin-top:6px;">
+              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="toggleCommentLike('${pid}','${c.id}',${isPrivateLocal})">${cLikes.includes(myUser) ? '❤️' : '♡'} ${cLikes.length}</button>
+              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="setReplyTarget('${c.id}','${escapeStr(c.author)}')">Responder</button>
             </div>
-            ${(c.replies || []).map(r => `
-              <div class="reply-thread">
-                <strong>@${escapeHtml(r.author)}</strong>: ${escapeHtml(r.text || '')}
-              </div>
-            `).join('')}
-          </div>
-        `;
+            ${(c.replies || []).map(r => `<div class="reply-thread"><strong>@${escapeHtml(r.author)}</strong>: ${escapeHtml(r.text || '')}</div>`).join('')}
+          </div>`;
       }).join('');
     }
 
-    async function uploadToCloudinaryGrupoApi(file) {
-      const formData = new FormData();
-      formData.append('file', file);
-      formData.append('upload_preset', 'ml_default');
-      try {
-        const res = await fetch('https://api.cloudinary.com/v1_1/GrupoApi/image/upload', { method: 'POST', body: formData });
-        const data = await res.json();
-        if (data.secure_url) return data.secure_url;
-      } catch(e) {}
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => resolve(e.target.result);
-        reader.readAsDataURL(file);
-      });
-    }
-
-    function resetModEffects() {
-      if (modAnimationTimer) { clearInterval(modAnimationTimer); modAnimationTimer = null; }
-      if (modSnowInterval) { clearInterval(modSnowInterval); modSnowInterval = null; }
-      document.body.style.backgroundColor = ''; document.body.style.color = ''; document.body.style.backgroundImage = ''; document.body.style.fontSize = '';
-      document.body.classList.remove('mod-neon-glow');
-      document.getElementById('mod-snow-canvas')?.classList.add('hidden');
-      modClickSoundEnabled = false; activeModAnimationData = null;
-      const logo = document.getElementById('logo-text-display');
-      if (logo) { logo.style.color = ''; logo.innerText = 'Arnos'; }
-      const customBtns = document.getElementById('mod-custom-header-buttons-container');
-      if (customBtns) customBtns.innerHTML = '';
-    }
-
-    function applyActiveMod() {
-      resetModEffects();
-      if (!currentUserData || !currentUserData.activeModCode) return;
-      const mod = modsList.find(m => m.code.toLowerCase() === currentUserData.activeModCode.toLowerCase());
-      if (!mod) { document.getElementById('modal-unknown-mod-warning').classList.remove('hidden'); return; }
-      if (mod.sceneLogoText) document.getElementById('logo-text-display').innerText = mod.sceneLogoText;
-      if (mod.textColor) document.body.style.color = mod.textColor;
-      if (mod.neonGlow) document.body.classList.add('mod-neon-glow');
-      if (mod.snowEffect) startSnowEffect();
-      if (mod.bgColor) document.body.style.backgroundColor = mod.bgColor;
-    }
-
-    window.closeUnknownModWarning = () => document.getElementById('modal-unknown-mod-warning').classList.add('hidden');
-    window.cancelActiveModForUser = async function() {
-      if (!currentUserData) return;
-      await updateDoc(publicUserDoc(currentUserData.username), { activeModCode: null });
-      currentUserData.activeModCode = null;
-      resetModEffects();
-      closeUnknownModWarning();
-    };
-
-    const publicNotificationsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'notifications');
-    const publicNotificationDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'notifications', id);
-
-    async function triggerNotification(targetUsername, titleText, type, referenceId = null, imageUrl = null) {
-      if (!targetUsername) return;
-      try {
-        await addDoc(publicNotificationsColl(), {
-          recipient: targetUsername.toLowerCase(), text: titleText, type, referenceId,
-          imageUrl: imageUrl || '', read: false, timestamp: new Date().toISOString()
-        });
-      } catch(e) {}
-    }
-
-    window.adminSendGlobalNotification = async function() {
-      const text = document.getElementById('adm-notif-text').value.trim();
-      const imageUrl = document.getElementById('adm-notif-img').value.trim();
-      if (!text) return alert("Digite o texto da notificação!");
-      await addDoc(publicNotificationsColl(), { recipient: 'all', text, type: 'global', referenceId: null, imageUrl, read: false, timestamp: new Date().toISOString() });
-      document.getElementById('adm-notif-text').value = '';
-      document.getElementById('adm-notif-img').value = '';
-    };
-
-    window.deleteGlobalNotification = async (id) => { if (confirm("Apagar?")) await deleteDoc(publicNotificationDoc(id)); };
-
-    window.openNotificationsModal = function() {
-      if (!currentUserData) return;
-      renderNotificationsModalContent();
-      document.getElementById('modal-notifications').classList.remove('hidden');
-      notificationsList.forEach(n => {
-        if ((n.recipient === 'all' || n.recipient === currentUserData.username.toLowerCase()) && !n.read) {
-          updateDoc(publicNotificationDoc(n.id), { read: true }).catch(() => {});
-        }
-      });
-    };
-    window.closeNotificationsModal = () => { document.getElementById('modal-notifications').classList.add('hidden'); updateNotificationsBadge(); };
-
-    function updateNotificationsBadge() {
-      if (!currentUserData) return;
-      const myUser = currentUserData.username.toLowerCase();
-      const unreadCount = notificationsList.filter(n => (n.recipient === 'all' || n.recipient === myUser) && !n.read).length;
-      const badge = document.getElementById('global-notification-counter');
-      if (unreadCount > 0) { badge.innerText = unreadCount; badge.classList.remove('hidden'); } else { badge.classList.add('hidden'); }
-    }
-
-    function renderNotificationsModalContent() {
-      const container = document.getElementById('notifications-modal-content-list');
-      const myUser = currentUserData.username.toLowerCase();
-      const myNotifs = notificationsList.filter(n => n.recipient === 'all' || n.recipient === myUser).sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp));
-      container.innerHTML = myNotifs.length ? myNotifs.map(n => `<div class="card" style="padding:10px;"><strong>🔔 ${escapeHtml(n.text)}</strong></div>`).join('') : '<p style="color:#70757a;">Sem notificações.</p>';
-    }
-
-    function startSnowEffect() {
-      const canvas = document.getElementById('mod-snow-canvas');
-      if (!canvas) return;
-      canvas.classList.remove('hidden');
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width = window.innerWidth, h = canvas.height = window.innerHeight;
-      const flakes = Array.from({ length: 40 }, () => ({ x: Math.random()*w, y: Math.random()*h, r: Math.random()*3+1 }));
-      modSnowInterval = setInterval(() => {
-        ctx.clearRect(0, 0, w, h); ctx.fillStyle = "rgba(255,255,255,0.8)";
-        flakes.forEach(f => { ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI*2); ctx.fill(); f.y += 1.5; if (f.y > h) f.y = -10; });
-      }, 33);
-    }
-
-    function applyDynamicTheme() {
-      if (currentUserData && currentUserData.activeModCode) { applyActiveMod(); return; }
-      resetModEffects();
-      if (!currentUserData || !currentUserData.useDynamicTheme) { document.body.classList.remove('theme-day', 'theme-night'); return; }
-      const hour = new Date().getHours();
-      document.body.classList.toggle('theme-day', hour >= 6 && hour < 18);
-      document.body.classList.toggle('theme-night', !(hour >= 6 && hour < 18));
-    }
-
-    window.toggleDynamicThemeSetting = async (checked) => { if (!currentUserData) return; await updateDoc(publicUserDoc(currentUserData.username), { useDynamicTheme: checked }); currentUserData.useDynamicTheme = checked; applyDynamicTheme(); };
-    window.saveProfileBio = async () => { if (!currentUserData) return; const bio = document.getElementById('profile-bio-input').value.trim(); await updateDoc(publicUserDoc(currentUserData.username), { bio }); currentUserData.bio = bio; renderProfile(currentUserData.username); };
-    window.toggleLogoGroupsMenu = (e) => { e.stopPropagation(); document.getElementById('logo-groups-dropdown').classList.toggle('hidden'); };
-
     window.toggleMemePicker = function(target) {
-      const map = { post: 'post-meme-picker', quick: 'quick-post-meme-picker', grouppost: 'grouppost-meme-picker', chat: 'chat-meme-picker', comment: 'modal-comment-meme-picker' };
+      const map = { quick: 'quick-post-meme-picker', comment: 'modal-comment-meme-picker' };
       const container = document.getElementById(map[target]);
       if (!container) return;
       container.classList.toggle('hidden');
-      if (container.classList.contains('hidden')) return;
-      container.innerHTML = MEMES_LIST.map(m => `<img src="${m.url}" class="meme-picker-item" onclick="selectMeme('${target}', '${m.url}')">`).join('');
+      if (!container.classList.contains('hidden')) {
+        container.innerHTML = MEMES_LIST.map(m => `<img src="${m.url}" class="meme-picker-item" onclick="selectMeme('${target}','${m.url}')">`).join('');
+      }
     };
-
-    window.selectMeme = function(target, url) {
-      if (target === 'post') { selectedPostMemeUrl = url; document.getElementById('post-selected-meme-tag').innerText = '✓ Meme selecionado!'; document.getElementById('post-meme-picker').classList.add('hidden'); }
-      else if (target === 'quick') { selectedQuickPostMemeUrl = url; document.getElementById('quick-post-selected-meme-tag').innerText = '✓ Figurinha selecionada!'; document.getElementById('quick-post-meme-picker').classList.add('hidden'); }
-      else if (target === 'grouppost') { selectedGroupPostMemeUrl = url; document.getElementById('grouppost-selected-meme-tag').innerText = '✓ Meme selecionado!'; document.getElementById('grouppost-meme-picker').classList.add('hidden'); }
-      else if (target === 'chat') { sendChatMessageWithMeme(url); document.getElementById('chat-meme-picker').classList.add('hidden'); }
-      else if (target === 'comment') { addCommentFromModalWithMeme(activeOpenedPostId, url); document.getElementById('modal-comment-meme-picker').classList.add('hidden'); }
+    window.selectMeme = async function(target, url) {
+      if (target === 'quick') { selectedQuickPostMemeUrl = url; document.getElementById('quick-post-selected-meme-tag').innerText = '✓ Figurinha selecionada!'; document.getElementById('quick-post-meme-picker').classList.add('hidden'); }
+      else if (target === 'comment' && activeOpenedPostId && currentUserData) {
+        const post = postsList.find(p => p.id === activeOpenedPostId);
+        if (post) await updateDoc(publicPostDoc(activeOpenedPostId), { comments: [...(post.comments || []), { id: 'c_' + Date.now(), author: currentUserData.username, text: '', memeUrl: url, likes: [], replies: [], timestamp: new Date().toISOString() }] });
+        document.getElementById('modal-comment-meme-picker').classList.add('hidden');
+      }
     };
-
-    const publicUsersColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'users');
-    const publicUserDoc = (u) => doc(db, 'artifacts', appId, 'public', 'data', 'users', u.toLowerCase());
-    const publicPostsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'posts');
-    const publicPostDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'posts', id);
-    const publicProductsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'products');
-    const publicProductDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'products', id);
-    const publicMessagesColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'messages');
-    const publicMessageDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'messages', id);
-    const publicGroupsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'groups');
-    const publicGroupDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'groups', id);
-    const publicGroupPostsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'group_posts');
-    const publicGroupPostDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'group_posts', id);
-    const publicModsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'mods');
-    const publicModDoc = (id) => doc(db, 'artifacts', appId, 'public', 'data', 'mods', id);
-    const publicDevRequestsColl = () => collection(db, 'artifacts', appId, 'public', 'data', 'dev_requests');
-
-    function markLoadingStep(id) { const el = document.getElementById(id); if (el) { el.classList.add('done'); el.querySelector('span').innerText = '✅'; } }
 
     async function initAuth() {
-      setTimeout(() => {
-        const l = document.getElementById('view-loading');
-        if (l && !l.classList.contains('hidden')) { l.classList.add('hidden'); if (!currentUserData) showAuthInterface(); }
-      }, 2500);
       try {
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
         else await signInAnonymously(auth);
@@ -1370,7 +1059,7 @@
       if (saved) {
         try {
           const snap = await getDoc(publicUserDoc(saved));
-          if (snap.exists()) { currentUserData = snap.data(); showMainInterface(); applyDynamicTheme(); return; }
+          if (snap.exists()) { currentUserData = snap.data(); showMainInterface(); return; }
         } catch (e) {}
       }
       document.getElementById('view-loading').classList.add('hidden');
@@ -1378,60 +1067,36 @@
     });
 
     function setupListeners() {
-      if (!authUser) return;
-      onSnapshot(publicUsersColl(), (s) => { usersMap = {}; s.forEach(d => usersMap[d.data().username.toLowerCase()] = d.data()); if (currentUserData && usersMap[currentUserData.username.toLowerCase()]) currentUserData = usersMap[currentUserData.username.toLowerCase()]; updateCreditsUI(); markLoadingStep('step-users'); markLoadingStep('step-credits'); refreshCurrentView(); });
-      onSnapshot(publicPostsColl(), (s) => { postsList = []; s.forEach(d => postsList.push({ id: d.id, ...d.data() })); postsList.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); if (activeOpenedPostId) renderOpenedPostModal(activeOpenedPostId); markLoadingStep('step-posts'); markLoadingStep('step-security'); refreshCurrentView(); renderFypFeed(); });
-      onSnapshot(publicProductsColl(), (s) => { productsList = []; s.forEach(d => productsList.push({ id: d.id, ...d.data() })); markLoadingStep('step-market'); refreshCurrentView(); });
-      onSnapshot(publicMessagesColl(), (s) => { messagesList = []; s.forEach(d => messagesList.push({ id: d.id, ...d.data() })); updateUnreadBadge(); markLoadingStep('step-messages'); refreshCurrentView(); });
-      onSnapshot(publicGroupsColl(), (s) => { groupsList = []; s.forEach(d => groupsList.push({ id: d.id, ...d.data() })); if (activeGroupId) renderGroupDetail(activeGroupId); });
-      onSnapshot(publicGroupPostsColl(), (s) => { groupPostsList = []; s.forEach(d => groupPostsList.push({ id: d.id, ...d.data() })); if (activeGroupId) renderGroupPosts(activeGroupId); });
-      onSnapshot(publicModsColl(), (s) => { modsList = []; s.forEach(d => modsList.push({ id: d.id, ...d.data() })); applyActiveMod(); });
-      onSnapshot(publicDevRequestsColl(), (s) => { devRequestsList = []; s.forEach(d => devRequestsList.push({ id: d.id, ...d.data() })); });
+      if (!authUser || listenersAttached) return;
+      listenersAttached = true;
+      onSnapshot(publicUsersColl(), (s) => { usersMap = {}; s.forEach(d => usersMap[d.data().username.toLowerCase()] = d.data()); if (currentUserData && usersMap[currentUserData.username.toLowerCase()]) currentUserData = usersMap[currentUserData.username.toLowerCase()]; updateCreditsUI(); refreshCurrentView(); });
+      onSnapshot(publicPostsColl(), (s) => { postsList = []; s.forEach(d => postsList.push({ id: d.id, ...d.data() })); postsList.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); if (activeOpenedPostId) renderOpenedPostModal(activeOpenedPostId); renderFypFeed(); });
+      onSnapshot(publicProductsColl(), (s) => { productsList = []; s.forEach(d => productsList.push({ id: d.id, ...d.data() })); renderMarketplace(); });
+      onSnapshot(publicMessagesColl(), (s) => { messagesList = []; s.forEach(d => messagesList.push({ id: d.id, ...d.data() })); renderMessages(); });
+      onSnapshot(publicGroupsColl(), (s) => { groupsList = []; s.forEach(d => groupsList.push({ id: d.id, ...d.data() })); renderGroupsList(); });
+      onSnapshot(publicModsColl(), (s) => { modsList = []; s.forEach(d => modsList.push({ id: d.id, ...d.data() })); renderModsView(); });
       onSnapshot(publicNotificationsColl(), (s) => { notificationsList = []; s.forEach(d => notificationsList.push({ id: d.id, ...d.data() })); updateNotificationsBadge(); });
-    }
-
-    function calculatePendingEarnings(item) {
-      const owner = (item.author || item.seller || '').toLowerCase();
-      const validLikes = (item.likes || []).filter(u => u.toLowerCase() !== owner).length;
-      const validComments = (item.comments || []).filter(c => (c.author || '').toLowerCase() !== owner).length;
-      const validViews = (item.views || []).filter(u => u.toLowerCase() !== owner).length;
-      const cashed = item.cashedOutEventsCount || 0;
-      const uncashedLikes = Math.max(0, validLikes - Math.min(validLikes, cashed));
-      const rem1 = Math.max(0, cashed - validLikes);
-      const uncashedComments = Math.max(0, validComments - Math.min(validComments, rem1));
-      const rem2 = Math.max(0, rem1 - validComments);
-      const uncashedViews = Math.max(0, validViews - rem2);
-      return (uncashedLikes * 0.01) + (uncashedComments * 0.05) + (uncashedViews * 0.50);
     }
 
     function updateCreditsUI() {
       if (!currentUserData) return;
       document.getElementById('user-credits-val').innerText = (currentUserData.credits || 0).toFixed(2);
       const myKey = currentUserData.username.toLowerCase();
-      let pending = 0;
-      postsList.filter(p => p.author.toLowerCase() === myKey).forEach(p => pending += calculatePendingEarnings(p));
-      productsList.filter(p => p.seller.toLowerCase() === myKey).forEach(p => pending += calculatePendingEarnings(p));
-      const pEl = document.getElementById('profile-pending-total'); if (pEl) pEl.innerText = pending.toFixed(2);
-      const mEl = document.getElementById('profile-main-credits'); if (mEl) mEl.innerText = (currentUserData.credits || 0).toFixed(2);
       document.getElementById('nav-adm-btn')?.classList.toggle('hidden', !(myKey === 'arnos' || myKey === 'lorenzo'));
     }
 
-    function updateUnreadBadge() {
+    function updateNotificationsBadge() {
       if (!currentUserData) return;
       const myUser = currentUserData.username.toLowerCase();
-      const c = messagesList.filter(m => ((m.seller || '').toLowerCase() === myUser || (m.buyer || '').toLowerCase() === myUser) && (m.sender || m.buyer || '').toLowerCase() !== myUser && !m.read).length;
-      const b = document.getElementById('msg-badge');
-      b.innerText = c; b.classList.toggle('hidden', c === 0);
+      const unread = notificationsList.filter(n => (n.recipient === 'all' || n.recipient === myUser) && !n.read).length;
+      const badge = document.getElementById('global-notification-counter');
+      badge.innerText = unread; badge.classList.toggle('hidden', unread === 0);
     }
 
-    function refreshCurrentView() {
-      if (!document.getElementById('view-auth').classList.contains('hidden')) return;
-      if (!document.getElementById('view-feed').classList.contains('hidden')) { renderFeed(); renderFypFeed(); }
-      else if (!document.getElementById('view-marketplace').classList.contains('hidden')) renderMarketplace();
-      else if (!document.getElementById('view-messages').classList.contains('hidden')) renderMessages();
-      else if (!document.getElementById('view-mods').classList.contains('hidden')) renderModsView();
-      else if (!document.getElementById('view-admin').classList.contains('hidden')) renderAdminPanel();
-      else if (!document.getElementById('view-profile').classList.contains('hidden') && currentProfileUsername) renderProfile(currentProfileUsername);
+    function renderNotificationsModalContent() {
+      const myUser = (currentUserData?.username || '').toLowerCase();
+      const list = notificationsList.filter(n => n.recipient === 'all' || n.recipient === myUser);
+      document.getElementById('notifications-modal-content-list').innerHTML = list.length ? list.map(n => `<div class="card" style="padding:10px;">🔔 ${escapeHtml(n.text)}</div>`).join('') : '<p style="color:#a1a1aa;">Sem notificações.</p>';
     }
 
     function renderBadges(u) {
@@ -1460,7 +1125,7 @@
       const birthdate = document.getElementById('signup-birthdate').value;
       const snap = await getDoc(publicUserDoc(name));
       if (snap.exists()) return alert("Utilizador já existe.");
-      const userData = { username: name, password: pwd, birthdate, credits: 0, avatarUrl: selectedAvatarBase64 || '', bio: '', following: [], blockedUsers: [], installedMods: [], savedAnimations: [] };
+      const userData = { username: name, password: pwd, birthdate, createdAt: new Date().toISOString(), credits: 0, avatarUrl: selectedAvatarBase64 || '', bio: '', following: [] };
       await setDoc(publicUserDoc(name), userData);
       currentUserData = userData;
       localStorage.setItem('arnos_logged_username', name);
@@ -1485,44 +1150,41 @@
       document.getElementById('app-header').classList.add('hidden');
       document.getElementById('tiktok-bottom-dock').classList.add('hidden');
       document.getElementById('view-auth').classList.remove('hidden');
-      ['view-feed','view-groups','view-group-detail','view-marketplace','view-messages','view-mods','view-profile','view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
     }
 
     function showMainInterface() {
       document.getElementById('app-header').classList.remove('hidden');
       document.getElementById('tiktok-bottom-dock').classList.remove('hidden');
       document.getElementById('view-auth').classList.add('hidden');
-      document.getElementById('nav-user-link').innerText = currentUserData.username;
       updateCreditsUI(); setupListeners(); navigateTo('feed');
     }
 
     window.navigateTo = function(view, arg = null) {
-      activeGroupId = null;
-      ['view-feed','view-groups','view-group-detail','view-marketplace','view-messages','view-mods','view-profile','view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
+      ['view-feed','view-groups','view-marketplace','view-messages','view-mods','view-profile','view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('dock-home-btn')?.classList.toggle('active', view === 'feed');
       document.getElementById('dock-profile-btn')?.classList.toggle('active', view === 'profile');
-      if (view === 'feed') { document.getElementById('view-feed').classList.remove('hidden'); renderFeed(); renderFypFeed(); }
-      else if (view === 'groups') { document.getElementById('view-groups').classList.remove('hidden'); renderGroupsList(); }
-      else if (view === 'marketplace') { document.getElementById('view-marketplace').classList.remove('hidden'); renderMarketplace(); }
-      else if (view === 'messages') { document.getElementById('view-messages').classList.remove('hidden'); renderMessages(); }
-      else if (view === 'mods') { document.getElementById('view-mods').classList.remove('hidden'); renderModsView(); }
-      else if (view === 'admin') { document.getElementById('view-admin').classList.remove('hidden'); renderAdminPanel(); }
-      else if (view === 'profile') { document.getElementById('view-profile').classList.remove('hidden'); currentProfileUsername = arg || currentUserData.username; renderProfile(currentProfileUsername); }
+      if (view === 'feed') { document.getElementById('view-feed').classList.remove('hidden'); renderFypFeed(); }
+      else if (view === 'profile') {
+        document.getElementById('view-profile').classList.remove('hidden');
+        currentProfileUsername = arg || currentUserData?.username || '';
+        renderProfile(currentProfileUsername);
+      } else {
+        document.getElementById('view-' + view)?.classList.remove('hidden');
+      }
     };
+
+    function refreshCurrentView() {
+      if (!document.getElementById('view-feed').classList.contains('hidden')) renderFypFeed();
+      else if (!document.getElementById('view-profile').classList.contains('hidden') && currentProfileUsername) renderProfile(currentProfileUsername);
+    }
 
     window.openPostModal = async function(postId) {
       activeOpenedPostId = postId;
       replyingToCommentId = null;
       cancelCommentReply();
-      const post = postsList.find(p => p.id === postId);
-      if (post && currentUserData) {
-        const views = post.views || [];
-        if (!views.includes(currentUserData.username)) await updateDoc(publicPostDoc(postId), { views: [...views, currentUserData.username] }).catch(() => {});
-      }
       renderOpenedPostModal(postId);
       document.getElementById('modal-view-post').classList.remove('hidden');
     };
-    window.closePostModal = () => { activeOpenedPostId = null; document.getElementById('modal-view-post').classList.add('hidden'); };
 
     function renderOpenedPostModal(postId) {
       const post = postsList.find(p => p.id === postId);
@@ -1551,42 +1213,12 @@
       const entry = { id: 'c_' + Date.now(), author: currentUserData.username, text, likes: [], replies: [], timestamp: new Date().toISOString() };
       if (replyingToCommentId) {
         const target = comments.find(c => c.id === replyingToCommentId);
-        if (target) { target.replies = [...(target.replies || []), entry]; }
+        if (target) target.replies = [...(target.replies || []), entry];
         cancelCommentReply();
-      } else {
-        comments.push(entry);
-      }
+      } else comments.push(entry);
       await updateDoc(publicPostDoc(postId), { comments });
-      if (post.author.toLowerCase() !== currentUserData.username.toLowerCase()) await triggerNotification(post.author, `${currentUserData.username} comentou no seu post`, 'comment', postId);
       inp.value = '';
     }
-
-    async function addCommentFromModalWithMeme(postId, memeUrl) {
-      const post = postsList.find(p => p.id === postId);
-      if (!post || !currentUserData) return;
-      const comments = [...(post.comments || []), { id: 'c_' + Date.now(), author: currentUserData.username, text: '', memeUrl, likes: [], replies: [], timestamp: new Date().toISOString() }];
-      await updateDoc(publicPostDoc(postId), { comments });
-    }
-
-    document.getElementById('post-image-file')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => { selectedPostImageBase64 = evt.target.result; document.getElementById('post-img-preview').innerHTML = `<img src="${selectedPostImageBase64}" style="max-height:150px;">`; };
-      reader.readAsDataURL(file);
-    });
-
-    window.submitPost = async function() {
-      if (!currentUserData) return;
-      const content = document.getElementById('post-input').value.trim();
-      const imageUrl = selectedPostImageBase64 || '';
-      const memeUrl = selectedPostMemeUrl || '';
-      if (!content && !imageUrl && !memeUrl) return;
-      const forbidden = ['suicídio','suicidio','se matar','me matar','querer morrer'];
-      if (forbidden.some(t => content.toLowerCase().includes(t))) { document.getElementById('post-support-banner').classList.remove('hidden'); return; }
-      await addDoc(publicPostsColl(), { author: currentUserData.username, content, imageUrl, memeUrl, timestamp: new Date().toISOString(), likes: [], comments: [], views: [], cashedOutEventsCount: 0 });
-      document.getElementById('post-input').value = ''; selectedPostImageBase64 = null; selectedPostMemeUrl = ''; document.getElementById('post-selected-meme-tag').innerText = ''; document.getElementById('post-img-preview').innerHTML = '';
-    };
 
     window.toggleLikePost = async function(postId) {
       if (!currentUserData) return;
@@ -1594,101 +1226,37 @@
       if (!post) return;
       const u = currentUserData.username;
       const likes = post.likes || [];
-      const isLiking = !likes.includes(u);
-      await updateDoc(publicPostDoc(postId), { likes: isLiking ? [...likes, u] : likes.filter(x => x !== u) });
-      if (isLiking && post.author.toLowerCase() !== u.toLowerCase()) await triggerNotification(post.author, `${u} curtiu seu post`, 'like', postId);
+      await updateDoc(publicPostDoc(postId), { likes: likes.includes(u) ? likes.filter(x => x !== u) : [...likes, u] });
     };
-
-    function renderFeed() {
-      const list = document.getElementById('feed-list');
-      list.innerHTML = '';
-      postsList.forEach(p => {
-        const div = document.createElement('div');
-        div.className = `card ${p.author.toLowerCase() === 'arnos' ? 'card-arnos-special' : ''}`;
-        div.innerHTML = `<div class="item-header"><div class="author-container" onclick="navigateTo('profile','${escapeStr(p.author)}')">${renderAvatar(usersMap[p.author.toLowerCase()],'small')}<span class="author-name">${escapeHtml(p.author)}</span>${renderBadges(p.author)}</div><span class="item-date">${new Date(p.timestamp).toLocaleString()}</span></div>${p.content?`<div class="item-content" onclick="openPostModal('${p.id}')">${escapeHtml(p.content)}</div>`:''}${p.imageUrl?`<img src="${escapeHtml(p.imageUrl)}" class="post-img" onclick="openPostModal('${p.id}')">`:''}${p.memeUrl?`<img src="${escapeHtml(p.memeUrl)}" class="meme-sticker">`:''}<div style="display:flex;gap:8px;"><button onclick="toggleLikePost('${p.id}')">❤️ ${(p.likes||[]).length}</button><button onclick="openPostModal('${p.id}')">💬 ${(p.comments||[]).length}</button></div>`;
-        list.appendChild(div);
-      });
-    }
 
     function renderProfile(name) {
       const k = (name || '').toLowerCase();
       const user = usersMap[k] || { username: name, bio: '', avatarUrl: '', following: [] };
-      document.getElementById('profile-name-display').innerHTML = escapeHtml(user.username) + ' ' + renderBadges(user.username);
+      document.getElementById('profile-name-display').innerHTML = `<span style="cursor:pointer;" onclick="openUserMoreInfoModal('${escapeStr(user.username)}')">${escapeHtml(user.username)}</span> ${renderBadges(user.username)}`;
       document.getElementById('profile-avatar-container').innerHTML = renderAvatar(user, 'large');
       document.getElementById('profile-bio-display').innerText = user.bio || 'Sem biografia.';
       document.getElementById('profile-stats-summary').innerText = `A seguir: ${(user.following || []).length}`;
       const isSelf = currentUserData?.username?.toLowerCase() === k;
       document.getElementById('profile-deposit-card').classList.toggle('hidden', !isSelf);
-      const area = document.getElementById('profile-action-btn-area');
-      area.innerHTML = isSelf ? `<button class="btn-primary" onclick="openSettingsModal()">⚙️ Editar Perfil</button>` : `<button class="btn-primary" onclick="openDirectMsgModal('${escapeStr(user.username)}')">💬 Mensagem</button>`;
+      document.getElementById('profile-action-btn-area').innerHTML = isSelf
+        ? `<button onclick="openSettingsModal()">⚙️ Editar</button>`
+        : `<button class="btn-primary" onclick="openDirectMsgModal('${escapeStr(user.username)}')">💬 Mensagem</button>`;
       const postsDiv = document.getElementById('profile-posts-list');
-      postsDiv.innerHTML = postsList.filter(p => p.author.toLowerCase() === k).map(p => `<div class="card"><strong>@${escapeHtml(p.author)}</strong><p>${escapeHtml(p.content || '')}</p></div>`).join('') || '<p style="color:#70757a;">Sem posts.</p>';
+      postsDiv.innerHTML = postsList.filter(p => p.author.toLowerCase() === k).map(p => `<div class="card"><strong>@${escapeHtml(p.author)}</strong><p class="item-content">${escapeHtml(p.content || '')}</p></div>`).join('') || '<p style="color:#a1a1aa;">Sem posts.</p>';
     }
 
-    window.openSettingsModal = () => { document.getElementById('modal-settings').classList.remove('hidden'); };
-    window.closeSettingsModal = () => document.getElementById('modal-settings').classList.add('hidden');
-    window.openAdvancedSettingsModal = () => { closeSettingsModal(); document.getElementById('modal-advanced-settings').classList.remove('hidden'); };
-    window.closeAdvancedSettingsModal = () => document.getElementById('modal-advanced-settings').classList.add('hidden');
-    window.openCreateProductModal = () => document.getElementById('modal-product').classList.remove('hidden');
-    window.closeProductModal = () => document.getElementById('modal-product').classList.add('hidden');
-    window.openDirectMsgModal = (t) => { document.getElementById('direct-msg-target-username').value = t; document.getElementById('modal-direct-msg').classList.remove('hidden'); };
-    window.closeDirectMsgModal = () => document.getElementById('modal-direct-msg').classList.add('hidden');
-    window.openCreateGroupModal = () => document.getElementById('modal-create-group').classList.remove('hidden');
-    window.closeCreateGroupModal = () => document.getElementById('modal-create-group').classList.add('hidden');
-    window.openCreateModModal = () => { document.getElementById('scratch-blocks-container').innerHTML = ''; addScratchBlock('whenSceneStarts'); document.getElementById('modal-create-mod').classList.remove('hidden'); };
-    window.closeCreateModModal = () => document.getElementById('modal-create-mod').classList.add('hidden');
-    window.closeAnimationStudioModal = () => document.getElementById('modal-animation-studio').classList.add('hidden');
-    window.closeGroupMembersModal = () => document.getElementById('modal-group-members').classList.add('hidden');
-    window.closeGroupRequestsModal = () => document.getElementById('modal-group-requests').classList.add('hidden');
-    window.closeEditGroupBioModal = () => document.getElementById('modal-edit-group-bio').classList.add('hidden');
-
-    window.addScratchBlock = (type) => {
-      const c = document.getElementById('scratch-blocks-container');
-      const d = document.createElement('div');
-      d.className = 'scratch-block-item scene-block';
-      d.setAttribute('data-type', type);
-      d.innerHTML = `<span>Bloco: ${type}</span><button type="button" class="btn-danger" style="padding:2px 6px;" onclick="this.parentElement.remove()">✕</button>`;
-      c.appendChild(d);
-    };
-
-    window.saveCreatedMod = async () => {
-      const code = document.getElementById('mod-create-code').value.trim();
-      const name = document.getElementById('mod-create-name').value.trim();
-      if (!code || !name || !currentUserData) return;
-      await addDoc(publicModsColl(), { code, name, author: currentUserData.username, timestamp: new Date().toISOString() });
-      closeCreateModModal();
-    };
-
-    window.saveProduct = async () => {
-      const name = document.getElementById('prod-name').value.trim();
-      const price = parseFloat(document.getElementById('prod-price').value);
-      if (!name || isNaN(price) || !currentUserData) return;
-      await addDoc(publicProductsColl(), { seller: currentUserData.username, name, price, description: document.getElementById('prod-desc').value.trim(), timestamp: new Date().toISOString(), likes: [], views: [] });
-      closeProductModal();
-    };
-
-    window.submitCreateGroup = async () => {
-      const name = document.getElementById('group-create-name').value.trim();
-      if (!name || !currentUserData) return;
-      await addDoc(publicGroupsColl(), { name, bio: document.getElementById('group-create-bio').value.trim(), isPrivate: document.getElementById('group-create-private').checked, owner: currentUserData.username, members: [currentUserData.username], pendingRequests: [], timestamp: new Date().toISOString() });
-      closeCreateGroupModal();
-    };
-
-    window.sendDirectMessageFromProfile = async () => {
-      const target = document.getElementById('direct-msg-target-username').value;
-      const text = document.getElementById('direct-msg-text').value.trim();
-      if (!text || !currentUserData) return;
-      await addDoc(publicMessagesColl(), { sender: currentUserData.username, buyer: currentUserData.username, seller: target, productName: '[Perfil]', message: text, timestamp: new Date().toISOString(), read: false });
-      await triggerNotification(target, `${currentUserData.username} mandou mensagem para você`, 'message', null);
-      closeDirectMsgModal();
-    };
+    window.saveProfileBio = async () => { if (!currentUserData) return; const bio = document.getElementById('profile-bio-input').value.trim(); await updateDoc(publicUserDoc(currentUserData.username), { bio }); currentUserData.bio = bio; renderProfile(currentUserData.username); closeSettingsModal(); };
+    window.saveCreatedMod = async () => { const code = document.getElementById('mod-create-code').value.trim(); const name = document.getElementById('mod-create-name').value.trim(); if (!code || !name || !currentUserData) return; await addDoc(publicModsColl(), { code, name, author: currentUserData.username, timestamp: new Date().toISOString() }); closeCreateModModal(); };
+    window.saveProduct = async () => { const name = document.getElementById('prod-name').value.trim(); const price = parseFloat(document.getElementById('prod-price').value); if (!name || isNaN(price) || !currentUserData) return; await addDoc(publicProductsColl(), { seller: currentUserData.username, name, price, description: document.getElementById('prod-desc').value.trim(), timestamp: new Date().toISOString() }); closeProductModal(); };
+    window.submitCreateGroup = async () => { const name = document.getElementById('group-create-name').value.trim(); if (!name || !currentUserData) return; await addDoc(publicGroupsColl(), { name, bio: document.getElementById('group-create-bio').value.trim(), owner: currentUserData.username, timestamp: new Date().toISOString() }); closeCreateGroupModal(); };
+    window.sendDirectMessageFromProfile = async () => { const target = document.getElementById('direct-msg-target-username').value; const text = document.getElementById('direct-msg-text').value.trim(); if (!text || !currentUserData) return; await addDoc(publicMessagesColl(), { sender: currentUserData.username, buyer: currentUserData.username, seller: target, message: text, timestamp: new Date().toISOString(), read: false }); closeDirectMsgModal(); };
+    window.toggleLogoGroupsMenu = (e) => { e.stopPropagation(); document.getElementById('logo-groups-dropdown').classList.toggle('hidden'); };
+    window.toggleDynamicThemeSetting = async (checked) => { if (!currentUserData) return; await updateDoc(publicUserDoc(currentUserData.username), { useDynamicTheme: checked }); };
 
     function renderGroupsList() { document.getElementById('groups-list').innerHTML = groupsList.map(g => `<div class="card"><strong>${escapeHtml(g.name)}</strong></div>`).join(''); }
     function renderMarketplace() { document.getElementById('marketplace-list').innerHTML = productsList.map(p => `<div class="card"><strong>${escapeHtml(p.name)}</strong> - R$ ${Number(p.price||0).toFixed(2)}</div>`).join(''); }
     function renderMessages() { document.getElementById('messages-conversations-list').innerHTML = messagesList.slice(-15).map(m => `<div class="card"><strong>${escapeHtml(m.sender||m.buyer)}</strong>: ${escapeHtml(m.message||'')}</div>`).join(''); }
     function renderModsView() { document.getElementById('installed-mods-container').innerHTML = modsList.map(m => `<div class="card"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.code)})</div>`).join(''); }
-    function renderAdminPanel() { document.getElementById('adm-total-users').innerText = Object.keys(usersMap).length; document.getElementById('adm-total-posts').innerText = postsList.length; document.getElementById('adm-total-products').innerText = productsList.length; }
-    async function sendChatMessageWithMeme(url) { if (!currentUserData) return; await addDoc(publicMessagesColl(), { sender: currentUserData.username, buyer: currentUserData.username, seller: 'arnos', productName: '[Perfil]', message: '', memeUrl: url, timestamp: new Date().toISOString(), read: false }); }
 
     function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function escapeStr(s) { return String(s||'').replace(/'/g,"\\'").replace(/"/g,'\\"'); }
