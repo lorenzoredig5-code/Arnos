@@ -31,35 +31,10 @@
       color: #25f4ee; font-size: 12px; font-weight: 800; letter-spacing: 0.08em;
     }
 
-    /* NEON GLOW MOD EFFECT */
-    body.mod-neon-glow .card,
-    body.mod-neon-glow button {
-      box-shadow: 0 0 15px #1a73e8, 0 0 5px #1a73e8 !important;
-      border-color: #1a73e8 !important;
-    }
-
-    /* CANVAS DE PARTÍCULAS / NEVE */
+    /* CANVAS DE PARTÍCULAS / NEVE MOD */
     #mod-snow-canvas {
       position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
       pointer-events: none; z-index: 99999;
-    }
-
-    /* TEMA DINÂMICO ARNOS (DIA/NOITE) */
-    body.theme-day {
-      background: radial-gradient(circle at center, #fff9e6, #f7e199, #ebcc66) !important;
-      color: #222222 !important;
-    }
-    body.theme-night {
-      background: radial-gradient(circle at center, #101c33, #080f1d, #02050a) !important;
-      color: #f1f3f4 !important;
-    }
-    body.theme-night .card, 
-    body.theme-night header, 
-    body.theme-night .modal-card, 
-    body.theme-night .auth-box {
-      background-color: rgba(18, 28, 48, 0.95) !important;
-      color: #f1f3f4 !important;
-      border-color: rgba(255, 255, 255, 0.15) !important;
     }
 
     /* HEADER & NAVIGATION */
@@ -108,8 +83,6 @@
     button.btn-purple { background: #8e24aa; border-color: #8e24aa; color: #ffffff; }
 
     nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .nav-user { font-weight: bold; font-size: 13px; cursor: pointer; color: #25f4ee; }
-
     .notification-circle-btn { width: 38px; height: 38px; border-radius: 50%; padding: 0; position: relative; font-size: 16px; }
     .notification-badge-counter {
       position: absolute; top: -4px; right: -4px; background-color: #fe2c55; color: #ffffff;
@@ -125,24 +98,13 @@
     .badge-bot { background-color: #1a73e8; }
     .badge-dev { background-color: #8e24aa; }
 
-    @keyframes rainbowBorder {
-      0% { border-color: #ff0000; } 20% { border-color: #ff7f00; } 40% { border-color: #ffff00; }
-      60% { border-color: #00ff00; } 80% { border-color: #0000ff; } 100% { border-color: #8b00ff; }
-    }
-    .card-arnos-special { border: 2px solid #ff0000 !important; animation: rainbowBorder 4s infinite linear; }
-
     /* AVATARS */
     .user-avatar {
-      width: 36px; height: 36px; border-radius: 50%; object-fit: cover; background-color: #27272a;
-      display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 14px; flex-shrink: 0; border: 1px solid #3f3f46;
+      width: 44px; height: 44px; border-radius: 50%; object-fit: cover; background-color: #27272a;
+      display: inline-flex; align-items: center; justify-content: center; color: #ffffff; font-weight: bold; font-size: 15px; flex-shrink: 0; border: 1px solid #3f3f46;
     }
     .user-avatar.small { width: 28px; height: 28px; font-size: 11px; }
     .user-avatar.large { width: 76px; height: 76px; font-size: 26px; }
-    .group-avatar {
-      width: 50px; height: 50px; border-radius: 12px; object-fit: cover; background-color: #1a73e8;
-      display: inline-flex; align-items: center; justify-content: center; color: #fff; font-weight: bold; font-size: 18px;
-    }
-    .author-container { display: flex; align-items: center; gap: 8px; cursor: pointer; }
     .badge-container { position: relative; display: inline-block; }
     .badge {
       position: absolute; top: -6px; right: -6px; background-color: #fe2c55; color: #ffffff;
@@ -153,11 +115,28 @@
     /* CONTAINER & CARDS */
     .container { max-width: 680px; margin: 12px auto; padding: 0 12px 84px; }
     .card { background-color: #14141a; border: 1px solid #27272a; border-radius: 14px; padding: 16px; margin-bottom: 14px; position: relative; }
-    .item-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
-    .author-name { font-weight: bold; color: #ffffff; }
-    .item-date { font-size: 12px; color: #a1a1aa; }
     .item-content { font-size: 14px; margin-bottom: 10px; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word; }
     .post-img { width: 100%; max-height: 360px; object-fit: cover; border-radius: 10px; margin-bottom: 10px; border: 1px solid #27272a; cursor: pointer; }
+
+    /* CONVERSATIONS LIST (WHATSAPP / TIKTOK STYLE) */
+    .conv-card {
+      display: flex; align-items: center; gap: 12px; padding: 12px 14px;
+      background: #14141a; border: 1px solid #27272a; border-radius: 14px;
+      margin-bottom: 10px; cursor: pointer; transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .conv-card:hover { border-color: #25f4ee; background: #1a1a23; }
+    .conv-meta { min-width: 0; flex: 1; }
+    .conv-name { font-size: 15px; font-weight: 700; color: #ffffff; display: flex; align-items: center; gap: 6px; }
+    .conv-preview { font-size: 13px; color: #a1a1aa; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 2px; }
+
+    /* CHAT BUBBLES */
+    .chat-container {
+      display: flex; flex-direction: column; gap: 8px; max-height: 56vh; overflow-y: auto;
+      border: 1px solid #27272a; padding: 12px; border-radius: 14px; margin-bottom: 12px; background: #0f0f14;
+    }
+    .chat-bubble { padding: 9px 13px; border-radius: 14px; max-width: 78%; font-size: 14px; overflow-wrap: anywhere; }
+    .chat-bubble.mine { background: #fe2c55; color: #ffffff; align-self: flex-end; }
+    .chat-bubble.other { background: #1e1e26; color: #f4f4f5; align-self: flex-start; border: 1px solid #27272a; }
 
     /* MEME STICKER SYSTEM */
     .meme-sticker { max-width: 150px; max-height: 150px; border-radius: 8px; margin: 6px 0; display: block; object-fit: contain; }
@@ -165,9 +144,9 @@
     .meme-picker-item { width: 100%; height: 60px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
     .meme-picker-item:hover { border-color: #25f4ee; }
 
-    /* TIKTOK FOR YOU MODE (ÚNICO FEED) */
+    /* TIKTOK FOR YOU MODE */
     .fyp-feed-shell {
-      position: relative; height: calc(100vh - 148px); min-height: 540px; max-height: 820px;
+      position: relative; height: calc(100vh - 154px); min-height: 520px; max-height: 820px;
       border-radius: 18px; overflow: hidden; background: #000; color: #fff; border: 1px solid #27272a;
     }
     .fyp-scroll { height: 100%; overflow-y: scroll; scroll-snap-type: y mandatory; scrollbar-width: none; }
@@ -178,23 +157,16 @@
       background: radial-gradient(circle at 25% 20%, #242638, #09090d 72%);
       overflow: hidden;
     }
-    .fyp-media {
-      position: absolute; inset: 0; display: grid; place-items: center;
-      padding: 18px 68px 250px 18px; pointer-events: none;
-    }
+    .fyp-media { position: absolute; inset: 0; display: grid; place-items: center; padding: 18px 68px 250px 18px; pointer-events: none; }
     .fyp-media img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 14px; }
     .fyp-sticker { font-size: 96px; }
     .fyp-meta {
       position: relative; z-index: 4; max-height: 36vh; overflow-y: auto;
       padding: 10px 12px; border-radius: 12px;
       background: linear-gradient(180deg, rgba(9,9,13,0.72), rgba(9,9,13,0.92));
-      backdrop-filter: blur(6px);
-      overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap;
+      backdrop-filter: blur(6px); overflow-wrap: anywhere; word-break: break-word; white-space: pre-wrap;
     }
-    .fyp-rail {
-      position: absolute; right: 12px; bottom: 26px; z-index: 6;
-      display: flex; flex-direction: column; align-items: center; gap: 14px;
-    }
+    .fyp-rail { position: absolute; right: 12px; bottom: 26px; z-index: 6; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .fyp-action {
       width: 48px; height: 48px; border-radius: 50%; padding: 0; background: rgba(24,24,27,0.9);
       color: #fff; border: 1px solid rgba(255,255,255,0.22); font-size: 20px; flex-direction: column; gap: 1px;
@@ -202,71 +174,38 @@
     .fyp-action.liked { color: #fe2c55; border-color: #fe2c55; }
     .fyp-action small { font-size: 10px; line-height: 1; }
 
-    /* TIKTOK-STYLE PROFILE HEADER */
-    .tiktok-profile-banner {
-      background: #14141a; color: #fff; border-radius: 16px; padding: 20px 16px;
-      margin-bottom: 14px; border: 1px solid #27272a;
-    }
-
     /* TIKTOK AUTH */
-    .auth-box.tiktok-auth {
-      max-width: 420px; margin: 20px auto; background: #14141a; color: #ffffff; border: 1px solid #27272a;
-      border-radius: 18px; padding: 26px 22px;
-    }
-    .tiktok-logo-mark {
-      width: 64px; height: 64px; border-radius: 16px; background: #09090d; margin: 0 auto 10px;
-      display: grid; place-items: center; font-size: 32px; font-weight: 900;
-      box-shadow: -3px -2px 0 #25f4ee, 3px 2px 0 #fe2c55;
-    }
-    .tiktok-avatar-wrap {
-      width: 90px; height: 90px; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.35);
-      background: #18181b; margin: 10px auto 4px; position: relative; display: grid; place-items: center; cursor: pointer;
-    }
-    .tiktok-avatar-plus {
-      position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; border-radius: 50%;
-      background: #fe2c55; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px;
-    }
+    .auth-box.tiktok-auth { max-width: 420px; margin: 20px auto; background: #14141a; color: #ffffff; border: 1px solid #27272a; border-radius: 18px; padding: 26px 22px; }
+    .tiktok-logo-mark { width: 64px; height: 64px; border-radius: 16px; background: #09090d; margin: 0 auto 10px; display: grid; place-items: center; font-size: 32px; font-weight: 900; box-shadow: -3px -2px 0 #25f4ee, 3px 2px 0 #fe2c55; }
+    .tiktok-avatar-wrap { width: 90px; height: 90px; border-radius: 50%; border: 2px dashed rgba(255,255,255,0.35); background: #18181b; margin: 10px auto 4px; position: relative; display: grid; place-items: center; cursor: pointer; }
+    .tiktok-avatar-plus { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; border-radius: 50%; background: #fe2c55; color: #fff; display: grid; place-items: center; font-weight: 900; font-size: 18px; }
     .tiktok-submit-btn { width: 100%; background: #fe2c55 !important; color: #fff !important; border-radius: 12px !important; padding: 13px !important; font-size: 15px !important; }
 
-    /* COMMENTS & REPLY THREADS */
+    /* COMMENTS */
     .comments-section { border-top: 1px solid #27272a; padding-top: 10px; margin-top: 10px; }
     .comment-item { background: #18181b; border: 1px solid #27272a; border-radius: 10px; padding: 8px 12px; margin-bottom: 8px; font-size: 13px; color: #f4f4f5; overflow-wrap: anywhere; }
     .comment-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px; }
     .reply-thread { margin-left: 14px; margin-top: 6px; padding-left: 10px; border-left: 2px solid #25f4ee; }
 
     /* TIKTOK BOTTOM DOCK */
-    .tiktok-bottom-dock {
-      position: fixed; bottom: 0; left: 0; right: 0; height: 62px; z-index: 950;
-      background: #09090d; border-top: 1px solid #27272a;
-      display: grid; grid-template-columns: repeat(4, 1fr); align-items: center;
-    }
-    .dock-btn {
-      background: transparent !important; border: none !important;
-      color: #a1a1aa !important; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px;
-    }
+    .tiktok-bottom-dock { position: fixed; bottom: 0; left: 0; right: 0; height: 62px; z-index: 950; background: #09090d; border-top: 1px solid #27272a; display: grid; grid-template-columns: repeat(4, 1fr); align-items: center; }
+    .dock-btn { background: transparent !important; border: none !important; color: #a1a1aa !important; flex-direction: column; gap: 2px; font-size: 11px; padding: 6px; }
     .dock-btn.active { color: #ffffff !important; }
-    .dock-plus {
-      width: 48px; height: 32px; border-radius: 9px; background: #ffffff !important; color: #000000 !important;
-      font-size: 22px; font-weight: 900; margin: 0 auto; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55 !important;
-    }
+    .dock-plus { width: 48px; height: 32px; border-radius: 9px; background: #ffffff !important; color: #000000 !important; font-size: 22px; font-weight: 900; margin: 0 auto; box-shadow: -3px 0 0 #25f4ee, 3px 0 0 #fe2c55 !important; }
 
-    /* TABS / DROPDOWN / MODALS / RETROSPECTIVA */
-    .tabs { display: flex; border-bottom: 1px solid #27272a; margin-bottom: 14px; overflow-x: auto; width: 100%; }
-    .tab-btn { border: none; background: none; border-radius: 0; padding: 8px 14px; border-bottom: 3px solid transparent; color: #a1a1aa; font-weight: bold; white-space: nowrap; }
-    .tab-btn.active { border-bottom-color: #fe2c55; color: #ffffff; }
+    /* MODALS & RETRO */
     .logo-dropdown { position: absolute; top: 52px; left: 16px; background: #14141a; border: 1px solid #27272a; border-radius: 10px; width: 240px; z-index: 1000; padding: 8px; }
     .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.68); display: flex; align-items: center; justify-content: center; z-index: 1200; backdrop-filter: blur(5px); }
     .modal-card { background: #14141a; color: #f4f4f5; border-radius: 16px; border: 1px solid #27272a; width: 92%; max-width: 560px; max-height: 90vh; display: flex; flex-direction: column; }
     .modal-header { padding: 12px 16px; border-bottom: 1px solid #27272a; display: flex; justify-content: space-between; align-items: center; }
     .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
-    .error-msg { color: #ff6b81; font-size: 13px; margin-bottom: 12px; }
     .help-banner { background-color: rgba(217,48,37,0.16); border: 1px solid rgba(255,107,129,0.45); color: #ffd6dc; border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; font-size: 13px; }
+    .dev-banner { background-color: rgba(37,244,238,0.12); border: 1px solid rgba(37,244,238,0.45); color: #e4e4e7; border-radius: 12px; padding: 14px; font-size: 14px; }
     .retro-box { background: linear-gradient(135deg, #1a162d, #0f172a); border: 1px solid rgba(37,244,238,0.35); border-radius: 14px; padding: 14px; margin-top: 12px; }
     .retro-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
     .retro-stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; padding: 10px; }
     .retro-stat small { display: block; color: #a1a1aa; font-size: 11px; }
     .retro-stat strong { font-size: 14px; color: #25f4ee; overflow-wrap: anywhere; }
-    .scratch-block-item { background: #00897b; color: white; padding: 10px 14px; border-radius: 8px; margin-bottom: 8px; font-weight: bold; font-size: 13px; display: flex; align-items: center; justify-content: space-between; }
     .hidden { display: none !important; }
   </style>
 </head>
@@ -279,7 +218,6 @@
     <p style="font-size: 13px; color: #a1a1aa;">Carregando For You...</p>
   </div>
 
-  <!-- CANVAS DE PARTÍCULAS DE NEVE MOD -->
   <canvas id="mod-snow-canvas" class="hidden"></canvas>
 
   <!-- HEADER -->
@@ -295,7 +233,6 @@
       <input type="text" id="search-input" placeholder="Pesquisar no Arnos..." oninput="handleGlobalSearch(this.value)" autocomplete="off" style="margin-bottom:0;">
     </div>
     <nav>
-      <div id="mod-custom-header-buttons-container" style="display:inline-flex; align-items:center; gap:8px;"></div>
       <button onclick="navigateTo('groups')">👥 Grupos</button>
       <button onclick="navigateTo('marketplace')">🛍️ Shop</button>
       <button onclick="navigateTo('mods')">🧩 Mods</button>
@@ -312,19 +249,29 @@
     </nav>
   </header>
 
-  <!-- MODAL: CONFIGURAÇÕES (AVISO DE MOD DESCONTINUADO) -->
+  <!-- MODAL: CONFIGURAÇÕES (MOD DESCONTINUADO) -->
   <div id="modal-mod-discontinued" class="modal-overlay hidden">
     <div class="modal-card" style="max-width: 460px;">
-      <div class="modal-header">
-        <h3>⚙️ Configurações do Arnos</h3>
-        <button onclick="closeModDiscontinuedSettingsModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3>⚙️ Configurações do Arnos</h3><button onclick="closeModDiscontinuedSettingsModal()">✕</button></div>
       <div class="modal-body">
         <div class="help-banner">
           <strong>⚠️ Mod descontinuado</strong><br>
-          Infelizmente o <strong>mod foi descontinuado</strong> e removido. Isso ocorreu por problemas graves de moderação, já que estavam criando coisas inapropriadas com o mod — como papéis de parede com imagens adultas e outras irregularidades.
+          Infelizmente o <strong>mod foi descontinuado</strong> e removido por problemas graves de moderação (como papéis de parede com imagens adultas e outras irregularidades).
         </div>
         <button class="btn-primary" style="width: 100%;" onclick="closeModDiscontinuedSettingsModal(); openSettingsModal();">Abrir Configurações do Perfil</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: GRUPO EM DESENVOLVIMENTO -->
+  <div id="modal-group-dev" class="modal-overlay hidden">
+    <div class="modal-card" style="max-width: 440px;">
+      <div class="modal-header"><h3 id="group-dev-title">👥 Grupo</h3><button onclick="closeGroupDevModal()">✕</button></div>
+      <div class="modal-body">
+        <div class="dev-banner">
+          <strong>🚧 Em desenvolvimento</strong><br>
+          Os grupos estão em desenvolvimento por causa de alguns bugs. Em breve a conversa do grupo volta ao normal.
+        </div>
       </div>
     </div>
   </div>
@@ -332,25 +279,8 @@
   <!-- MODAL: MAIS INFORMAÇÕES + RETROSPECTIVA 2027 -->
   <div id="modal-user-more-info" class="modal-overlay hidden">
     <div class="modal-card" style="max-width: 480px;">
-      <div class="modal-header">
-        <h3>ℹ️ Mais informações</h3>
-        <button onclick="closeUserMoreInfoModal()">✕</button>
-      </div>
+      <div class="modal-header"><h3>ℹ️ Mais informações</h3><button onclick="closeUserMoreInfoModal()">✕</button></div>
       <div class="modal-body" id="user-more-info-body"></div>
-    </div>
-  </div>
-
-  <!-- MODAL: AVISO DE MOD DESCONHECIDO -->
-  <div id="modal-unknown-mod-warning" class="modal-overlay hidden">
-    <div class="modal-card" style="max-width: 420px; text-align: center;">
-      <div class="modal-body">
-        <h3 style="color: #ff6b81; margin-bottom: 10px;">⚠️ Aviso, você está rodando um mod desconhecido</h3>
-        <p style="font-size: 13px; color: #a1a1aa; margin-bottom: 16px;">Esse mod editará seu site inteiro. Deseja continuar?</p>
-        <div style="display: flex; gap: 10px;">
-          <button class="btn-danger" onclick="cancelActiveModForUser()" style="flex: 1;">Cancelar mod</button>
-          <button class="btn-primary" onclick="closeUnknownModWarning()" style="flex: 1;">Continuar</button>
-        </div>
-      </div>
     </div>
   </div>
 
@@ -386,19 +316,16 @@
   <!-- CONTAINER PRINCIPAL -->
   <div class="container">
 
-    <!-- LOADING VIEW -->
-    <div id="view-loading" class="card" style="text-align: center; padding: 30px; margin: 40px auto;">
-      <h3 style="margin-bottom: 10px; color: #25f4ee;">🔄 Carregando Arnos v3.0 BETA 1...</h3>
-      <p style="font-size: 13px; color: #a1a1aa;">Sincronizando For You, perfis e mensagens.</p>
+    <!-- LOADING VIEW (OCULTO ASSIM QUE ABRIR) -->
+    <div id="view-loading" class="card hidden" style="text-align: center; padding: 24px; margin: 24px auto;">
+      <h3 style="color: #25f4ee;">🔄 Carregando Arnos v3.0 BETA 1...</h3>
     </div>
 
-    <!-- AUTH VIEW (TIKTOK STYLE) -->
+    <!-- AUTH VIEW -->
     <div id="view-auth" class="auth-box tiktok-auth hidden">
       <div class="tiktok-logo-mark">♪</div>
       <h2 id="auth-title" style="margin-bottom: 4px; text-align: center;">Criar conta</h2>
       <p style="font-size: 13px; color: #a1a1aa; text-align: center; margin-bottom: 12px;">Preencha seus dados para começar</p>
-      <div id="auth-error" class="error-msg hidden"></div>
-
       <form id="form-signup" onsubmit="handleSignup(event)">
         <label class="tiktok-avatar-wrap" for="signup-avatar-file" title="Foto de perfil (Cloudinary em breve)">
           <img id="signup-avatar-preview" style="width:100%; height:100%; border-radius:50%; object-fit:cover; display:none;">
@@ -407,7 +334,6 @@
         </label>
         <input type="file" id="signup-avatar-file" accept="image/*" hidden>
         <p style="font-size: 11px; color: #a1a1aa; text-align: center; margin-bottom: 12px;">Foto de perfil (Cloudinary em breve)</p>
-
         <label style="font-size:12px; font-weight:bold;">Nome de usuário</label>
         <input type="text" id="signup-username" required placeholder="Ex: joaosilva">
         <label style="font-size:12px; font-weight:bold;">Data de nascimento</label>
@@ -419,7 +345,6 @@
           Já tem conta? <a href="#" onclick="toggleAuth('login')" style="color: #25f4ee; font-weight: bold;">Entrar em conta</a>
         </p>
       </form>
-
       <form id="form-login" onsubmit="handleLogin(event)" class="hidden">
         <label style="font-size:12px; font-weight:bold;">Nome de usuário</label>
         <input type="text" id="login-username" required placeholder="Ex: joaosilva">
@@ -432,21 +357,8 @@
       </form>
     </div>
 
-    <!-- FEED VIEW (APENAS FOR YOU ESTILO TIKTOK) -->
+    <!-- FEED VIEW (FOR YOU) -->
     <div id="view-feed" class="hidden">
-      <div id="post-support-banner" class="help-banner hidden">
-        <strong>💛 Olá, você não está sozinho.</strong><br>
-        Se está a passar por um momento difícil, ligue para o <strong>188</strong> (CVV).
-      </div>
-
-      <div id="search-results-section" class="card hidden" style="border: 1px dashed #25f4ee;">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3 style="font-size: 15px; color: #25f4ee;">🔍 Resultados: "<span id="search-query-display"></span>"</h3>
-          <button onclick="clearGlobalSearch()" style="padding:4px 10px; font-size:11px;">✕ Limpar</button>
-        </div>
-        <div id="search-content-posts"></div>
-      </div>
-
       <div class="fyp-feed-shell">
         <div id="fyp-scroll-container" class="fyp-scroll"></div>
         <div class="fyp-rail">
@@ -479,10 +391,7 @@
 
     <!-- ADMIN VIEW -->
     <div id="view-admin" class="hidden">
-      <div class="card">
-        <h2>⚙️ Painel ADM</h2>
-        <p id="adm-summary" style="font-size:13px; color:#a1a1aa;"></p>
-      </div>
+      <div class="card"><h2>⚙️ Painel ADM</h2><p id="adm-summary" style="font-size:13px; color:#a1a1aa;"></p></div>
     </div>
 
     <!-- MARKETPLACE VIEW -->
@@ -498,11 +407,23 @@
     <div id="view-messages" class="hidden">
       <h2 style="margin-bottom:12px;">Mensagens</h2>
       <div id="messages-conversations-list"></div>
+      <div id="messages-chat-view" class="hidden">
+        <button onclick="closeChatView()" style="margin-bottom:12px;">← Voltar para conversas</button>
+        <div style="display:flex; align-items:center; gap:10px; margin-bottom:10px;">
+          <div id="chat-peer-avatar"></div>
+          <h3 id="chat-title" style="margin:0;"></h3>
+        </div>
+        <div id="chat-bubbles" class="chat-container"></div>
+        <div style="display:flex; gap:8px; align-items:center;">
+          <input type="text" id="chat-input" placeholder="Escreva uma mensagem..." style="margin-bottom:0; flex:1;">
+          <button class="btn-primary" onclick="sendChatMessage()">Enviar</button>
+        </div>
+      </div>
     </div>
 
     <!-- PROFILE VIEW -->
     <div id="view-profile" class="hidden">
-      <div class="card tiktok-profile-banner">
+      <div class="card" style="background:#14141a;">
         <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:12px;">
           <div style="display:flex; align-items:center; gap:14px;">
             <div id="profile-avatar-container"></div>
@@ -513,22 +434,16 @@
             </div>
           </div>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button id="profile-more-info-btn" class="btn-primary" onclick="openUserMoreInfoModal(currentProfileUsername)">Mais informações</button>
+            <button class="btn-primary" onclick="openUserMoreInfoModal(currentProfileUsername)">Mais informações</button>
             <div id="profile-action-btn-area" style="display:flex; gap:6px;"></div>
           </div>
         </div>
       </div>
-
-      <div id="profile-deposit-card" class="card hidden" style="text-align:center;">
-        <div class="credits-display" style="margin-bottom:10px;">💳 <span id="profile-main-credits">0.00</span></div>
-        <button class="btn-success" onclick="depositAllPendingCredits()">Depositar Créditos Pendentes (R$ <span id="profile-pending-total">0.00</span>)</button>
-      </div>
-
       <div id="profile-posts-list"></div>
     </div>
   </div>
 
-  <!-- BARRA INFERIOR FIXA (ESTILO TIKTOK) -->
+  <!-- BARRA INFERIOR FIXA -->
   <nav id="tiktok-bottom-dock" class="tiktok-bottom-dock hidden">
     <button id="dock-home-btn" class="dock-btn active" onclick="navigateTo('feed')">🏠<span>Início</span></button>
     <button class="dock-plus" onclick="openQuickCreateModal()" title="Criar publicação">+</button>
@@ -541,9 +456,6 @@
     <div class="modal-card">
       <div class="modal-header"><h3>⚙️ Configurações do Perfil</h3><button onclick="closeSettingsModal()">✕</button></div>
       <div class="modal-body">
-        <label style="font-size:13px; display:flex; align-items:center; gap:6px; margin-bottom:10px;">
-          <input type="checkbox" id="chk-dynamic-theme" onchange="toggleDynamicThemeSetting(this.checked)"> Ativar Fundo Dinâmico Arnos
-        </label>
         <textarea id="profile-bio-input" rows="2" placeholder="Escreva algo sobre si..."></textarea>
         <button class="btn-primary" onclick="saveProfileBio()">Guardar Bio</button>
       </div>
@@ -556,7 +468,6 @@
       <div class="modal-body">
         <input type="text" id="mod-create-code" placeholder="Código / ID do Mod *">
         <input type="text" id="mod-create-name" placeholder="Nome do Mod *">
-        <div id="scratch-blocks-container"></div>
         <button onclick="saveCreatedMod()" class="btn-success" style="width:100%;">Salvar & Publicar Mod</button>
       </div>
     </div>
@@ -596,7 +507,7 @@
     </div>
   </div>
 
-  <!-- MODAL: VISUALIZAR POST + COMENTÁRIOS & RESPOSTAS -->
+  <!-- MODAL: VISUALIZAR POST + COMENTÁRIOS -->
   <div id="modal-view-post" class="modal-overlay hidden">
     <div class="modal-card">
       <div class="modal-header">
@@ -634,11 +545,10 @@
     </div>
   </div>
 
-  <!-- FIREBASE SCRIPTS -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
     import { getAuth, signInWithCustomToken, signInAnonymously, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, deleteDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, collection, onSnapshot, addDoc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     const appId = typeof __app_id !== 'undefined' ? __app_id : 'arnos-app';
     const firebaseConfig = typeof __firebase_config !== 'undefined'
@@ -660,35 +570,33 @@
       { id: 'doge', name: 'Doge', url: 'https://i.imgflip.com/4t0m5.jpg' },
       { id: 'stonks', name: 'Stonks', url: 'https://i.imgflip.com/30b1gx.jpg' },
       { id: 'cat_vibing', name: 'Cat Vibing', url: 'https://i.giphy.com/media/GeimqsH0TLDt4tScGw/giphy.webp' },
-      { id: 'pikachu', name: 'Pikachu', url: 'https://i.imgflip.com/26am.jpg' },
-      { id: 'fine_dog', name: 'Fine Dog', url: 'https://i.imgflip.com/261o3j.jpg' },
-      { id: 'drake', name: 'Drake', url: 'https://i.imgflip.com/1g8my4.jpg' },
-      { id: 'brain', name: 'Brain', url: 'https://i.imgflip.com/1jwhrq.jpg' },
-      { id: 'chad', name: 'Chad', url: 'https://i.imgflip.com/589yap.png' }
+      { id: 'pikachu', name: 'Pikachu', url: 'https://i.imgflip.com/26am.jpg' }
     ];
 
     let authUser = null, currentUserData = null, usersMap = {};
     let postsList = [], productsList = [], messagesList = [], groupsList = [], modsList = [], notificationsList = [];
-    let currentProfileUsername = null, activeOpenedPostId = null, replyingToCommentId = null;
+    let currentProfileUsername = null, activeOpenedPostId = null, replyingToCommentId = null, activeChatPeer = null;
     let selectedQuickPostImageBase64 = null, selectedAvatarBase64 = null, selectedQuickPostMemeUrl = '';
     let activeFypIndex = 0, listenersAttached = false;
 
     const PRIVATE_FYP_KEY = 'arnos_v3_private_fyp_posts';
+    const LOCAL_PRODS_KEY = 'arnos_v3_local_products';
     const getPrivateFypPosts = () => { try { return JSON.parse(localStorage.getItem(PRIVATE_FYP_KEY) || '[]'); } catch { return []; } };
-    const savePrivateFypPost = (post) => {
-      const list = getPrivateFypPosts().filter(p => p.id !== post.id);
-      list.unshift(post);
-      localStorage.setItem(PRIVATE_FYP_KEY, JSON.stringify(list));
-    };
+    const savePrivateFypPost = (p) => { const list = getPrivateFypPosts().filter(x => x.id !== p.id); list.unshift(p); localStorage.setItem(PRIVATE_FYP_KEY, JSON.stringify(list)); };
+    const getLocalProducts = () => { try { return JSON.parse(localStorage.getItem(LOCAL_PRODS_KEY) || '[]'); } catch { return []; } };
+    const saveLocalProduct = (p) => { const list = [p, ...getLocalProducts()]; localStorage.setItem(LOCAL_PRODS_KEY, JSON.stringify(list)); };
 
-    setTimeout(() => document.getElementById('arnos-beta3-splash')?.classList.add('hide'), 900);
+    setTimeout(() => document.getElementById('arnos-beta3-splash')?.classList.add('hide'), 650);
+
+    function hideLoadingView() { document.getElementById('view-loading')?.classList.add('hidden'); }
 
     window.openModDiscontinuedSettingsModal = () => document.getElementById('modal-mod-discontinued').classList.remove('hidden');
     window.closeModDiscontinuedSettingsModal = () => document.getElementById('modal-mod-discontinued').classList.add('hidden');
+    window.openGroupDevModal = (name = 'Grupo') => { document.getElementById('group-dev-title').innerText = `👥 ${name}`; document.getElementById('modal-group-dev').classList.remove('hidden'); };
+    window.closeGroupDevModal = () => document.getElementById('modal-group-dev').classList.add('hidden');
     window.openQuickCreateModal = () => document.getElementById('modal-quick-create-post').classList.remove('hidden');
     window.closeQuickCreateModal = () => document.getElementById('modal-quick-create-post').classList.add('hidden');
     window.closeUserMoreInfoModal = () => document.getElementById('modal-user-more-info').classList.add('hidden');
-    window.closeUnknownModWarning = () => document.getElementById('modal-unknown-mod-warning').classList.add('hidden');
     window.openNotificationsModal = () => { document.getElementById('modal-notifications').classList.remove('hidden'); renderNotificationsModalContent(); };
     window.closeNotificationsModal = () => document.getElementById('modal-notifications').classList.add('hidden');
     window.openSettingsModal = () => document.getElementById('modal-settings').classList.remove('hidden');
@@ -716,77 +624,53 @@
     function formatCreatedParts(isoOrDate) {
       const d = new Date(isoOrDate || '2026-10-01T12:00:00Z');
       if (isNaN(d.getTime())) return { day: '--', month: '--', year: '----', full: 'Data indisponível' };
-      const day = String(d.getDate()).padStart(2, '0');
-      const month = String(d.getMonth() + 1).padStart(2, '0');
-      const year = String(d.getFullYear());
-      return { day, month, year, full: `${day}/${month}/${year}` };
+      return {
+        day: String(d.getDate()).padStart(2, '0'),
+        month: String(d.getMonth() + 1).padStart(2, '0'),
+        year: String(d.getFullYear()),
+        full: `${String(d.getDate()).padStart(2,'0')}/${String(d.getMonth()+1).padStart(2,'0')}/${d.getFullYear()}`
+      };
     }
 
     function buildRetrospective2027(username) {
       const key = (username || '').toLowerCase();
       const userObj = usersMap[key] || {};
-      const userPosts = postsList.filter(p => (p.author || '').toLowerCase() === key);
-      const localPosts = getPrivateFypPosts().filter(p => (p.author || '').toLowerCase() === key);
-      const allPosts = [...userPosts, ...localPosts];
-
-      const joinedParts = formatCreatedParts(userObj.createdAt || allPosts[allPosts.length - 1]?.timestamp || '2026-10-01T00:00:00Z');
-
-      const stickerCounts = {};
-      const stickerChrono = [];
+      const allPosts = [...postsList.filter(p => (p.author||'').toLowerCase() === key), ...getPrivateFypPosts().filter(p => (p.author||'').toLowerCase() === key)];
+      const joined = formatCreatedParts(userObj.createdAt || allPosts[allPosts.length - 1]?.timestamp || '2026-10-01T00:00:00Z');
+      const stickerCounts = {}, stickerChrono = [];
       allPosts.forEach(p => {
-        if (p.memeUrl) {
-          stickerCounts[p.memeUrl] = (stickerCounts[p.memeUrl] || 0) + 1;
-          stickerChrono.push({ url: p.memeUrl, ts: new Date(p.timestamp || 0).getTime() });
-        }
-        (p.comments || []).forEach(c => {
-          if ((c.author || '').toLowerCase() === key && c.memeUrl) {
-            stickerCounts[c.memeUrl] = (stickerCounts[c.memeUrl] || 0) + 1;
-            stickerChrono.push({ url: c.memeUrl, ts: new Date(c.timestamp || 0).getTime() });
-          }
-        });
+        if (p.memeUrl) { stickerCounts[p.memeUrl] = (stickerCounts[p.memeUrl]||0) + 1; stickerChrono.push({ url: p.memeUrl, ts: new Date(p.timestamp||0).getTime() }); }
       });
-      stickerChrono.sort((a, b) => a.ts - b.ts);
-
-      const urlToName = (url) => MEMES_LIST.find(m => m.url === url)?.name || (url ? 'Figurinha Arnos' : 'Nenhuma');
-      const topStickerUrl = Object.entries(stickerCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-      const firstStickerUrl = stickerChrono[0]?.url || '';
-
+      stickerChrono.sort((a,b) => a.ts - b.ts);
+      const nameOf = (url) => MEMES_LIST.find(m => m.url === url)?.name || (url ? 'Figurinha Arnos' : 'Nenhuma');
+      const topUrl = Object.entries(stickerCounts).sort((a,b) => b[1]-b[1])[0]?.[0] || '';
       const chatCounts = {};
       messagesList.forEach(m => {
-        const sender = (m.sender || m.buyer || '').toLowerCase();
-        const receiver = (m.seller || '').toLowerCase();
-        if (sender === key && receiver && receiver !== key) chatCounts[receiver] = (chatCounts[receiver] || 0) + 1;
-        else if (receiver === key && sender && sender !== key) chatCounts[sender] = (chatCounts[sender] || 0) + 1;
+        const s = (m.sender||m.buyer||'').toLowerCase(), r = (m.seller||'').toLowerCase();
+        if (s === key && r && r !== key) chatCounts[r] = (chatCounts[r]||0) + 1;
+        else if (r === key && s && s !== key) chatCounts[s] = (chatCounts[s]||0) + 1;
       });
-      const topChatUser = Object.entries(chatCounts).sort((a, b) => b[1] - a[1])[0]?.[0] || 'Nenhuma ainda';
-
       return {
         totalPosts: allPosts.length,
-        joinedText: joinedParts.full,
-        topSticker: topStickerUrl ? `${urlToName(topStickerUrl)} (${stickerCounts[topStickerUrl]}x)` : 'Nenhuma',
-        firstSticker: firstStickerUrl ? urlToName(firstStickerUrl) : 'Nenhuma',
-        topChatUser
+        joinedText: joined.full,
+        topSticker: topUrl ? `${nameOf(topUrl)} (${stickerCounts[topUrl]}x)` : 'Nenhuma',
+        firstSticker: stickerChrono[0]?.url ? nameOf(stickerChrono[0].url) : 'Nenhuma',
+        topChatUser: Object.entries(chatCounts).sort((a,b) => b[1]-b[1])[0]?.[0] || 'Nenhuma ainda'
       };
     }
 
     window.openUserMoreInfoModal = function(username) {
       const target = username || currentUserData?.username;
       if (!target) return;
-      const key = target.toLowerCase();
-      const user = usersMap[key] || { username: target, bio: 'Sem biografia.' };
+      const user = usersMap[target.toLowerCase()] || { username: target, bio: 'Sem biografia.' };
       const created = formatCreatedParts(user.createdAt || '2026-10-01T12:00:00Z');
       const retro = buildRetrospective2027(target);
-
       document.getElementById('user-more-info-body').innerHTML = `
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:14px;">
           ${renderAvatar(user, 'large')}
-          <div>
-            <h4 style="font-size:18px; margin-bottom:4px;">${escapeHtml(user.username)} ${renderBadges(user.username)}</h4>
-            <p style="font-size:13px; color:#d4d4d8; overflow-wrap:anywhere;">${escapeHtml(user.bio || 'Sem biografia.')}</p>
-          </div>
+          <div><h4 style="font-size:18px;">${escapeHtml(user.username)}</h4><p style="font-size:13px; color:#d4d4d8;">${escapeHtml(user.bio || 'Sem biografia.')}</p></div>
         </div>
-
-        <div class="card" style="margin-bottom:12px; padding:12px;">
+        <div class="card" style="padding:12px;">
           <div style="font-size:12px; color:#a1a1aa; margin-bottom:6px;">Criação da conta</div>
           <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:8px; text-align:center;">
             <div class="retro-stat"><small>Dia</small><strong>${created.day}</strong></div>
@@ -794,12 +678,8 @@
             <div class="retro-stat"><small>Ano</small><strong>${created.year}</strong></div>
           </div>
         </div>
-
         <div class="retro-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <strong style="font-size:15px;">🎉 Retrospectiva 2027</strong>
-            <span class="beta3-chip" style="padding:2px 8px; font-size:10px;">ARNOS</span>
-          </div>
+          <strong>🎉 Retrospectiva 2027</strong>
           <div class="retro-grid">
             <div class="retro-stat"><small>Posts criados no total</small><strong>${retro.totalPosts}</strong></div>
             <div class="retro-stat"><small>Dia que entrou</small><strong>${retro.joinedText}</strong></div>
@@ -807,70 +687,142 @@
             <div class="retro-stat"><small>Primeira figurinha</small><strong>${escapeHtml(retro.firstSticker)}</strong></div>
             <div class="retro-stat" style="grid-column:span 2;"><small>Mais conversou no chat do Arnos</small><strong>${escapeHtml(retro.topChatUser)}</strong></div>
           </div>
-        </div>
-      `;
+        </div>`;
       document.getElementById('modal-user-more-info').classList.remove('hidden');
     };
 
-    document.getElementById('signup-avatar-file')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        selectedAvatarBase64 = evt.target.result;
-        const img = document.getElementById('signup-avatar-preview');
-        img.src = selectedAvatarBase64; img.style.display = 'block';
-        document.getElementById('signup-avatar-placeholder').style.display = 'none';
-      };
-      reader.readAsDataURL(file);
-    });
+    /* MENSAGENS: FOTO + NOME + ÚLTIMA CONVERSA + HISTÓRICO */
+    function renderMessages() {
+      const listEl = document.getElementById('messages-conversations-list');
+      const chatView = document.getElementById('messages-chat-view');
+      if (activeChatPeer) {
+        listEl.classList.add('hidden');
+        chatView.classList.remove('hidden');
+        renderChatThread(activeChatPeer);
+        return;
+      }
+      chatView.classList.add('hidden');
+      listEl.classList.remove('hidden');
 
-    document.getElementById('quick-post-image-file')?.addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (evt) => {
-        selectedQuickPostImageBase64 = evt.target.result;
-        document.getElementById('quick-post-img-preview').innerHTML = `<img src="${selectedQuickPostImageBase64}" style="max-width:100%; max-height:150px; border-radius:8px;">`;
-      };
-      reader.readAsDataURL(file);
-    });
+      const me = (currentUserData?.username || '').toLowerCase();
+      const map = new Map();
+      messagesList.forEach(m => {
+        const sender = m.sender || m.buyer || 'Usuário';
+        const receiver = m.seller || me;
+        const peer = sender.toLowerCase() === me ? receiver : sender;
+        if (!peer) return;
+        const key = peer.toLowerCase();
+        const prev = map.get(key);
+        if (!prev || new Date(m.timestamp || 0) > new Date(prev.timestamp || 0)) {
+          map.set(key, { peer, message: m.message || (m.memeUrl ? '🎭 Figurinha' : ''), timestamp: m.timestamp || '' });
+        }
+      });
 
-    window.submitQuickPost = async function() {
-      if (!currentUserData) return;
-      const content = document.getElementById('quick-post-input').value.trim();
-      const imageUrl = selectedQuickPostImageBase64 || '';
-      const memeUrl = selectedQuickPostMemeUrl || '';
-      if (!content && !imageUrl && !memeUrl) return alert("Adicione texto, foto ou figurinha.");
+      const convs = Array.from(map.values()).sort((a,b) => new Date(b.timestamp||0) - new Date(a.timestamp||0));
+      if (!convs.length) {
+        listEl.innerHTML = '<div class="card" style="color:#a1a1aa;">Nenhuma conversa ainda.</div>';
+        return;
+      }
+      listEl.innerHTML = convs.map(c => {
+        const peerUser = usersMap[c.peer.toLowerCase()] || { username: c.peer };
+        return `
+          <div class="conv-card" onclick="openChatPeer('${escapeStr(c.peer)}')">
+            ${renderAvatar(peerUser)}
+            <div class="conv-meta">
+              <div class="conv-name">${escapeHtml(c.peer)} ${renderBadges(c.peer)}</div>
+              <div class="conv-preview">${escapeHtml(c.message)}</div>
+            </div>
+          </div>`;
+      }).join('');
+    }
 
-      const localPost = {
-        id: 'fyp_local_' + Date.now(),
-        author: currentUserData.username,
-        content, imageUrl, memeUrl,
-        timestamp: new Date().toISOString(),
-        likes: [], comments: [], views: [currentUserData.username],
-        isPrivateToAuthor: true
-      };
-      savePrivateFypPost(localPost);
+    window.openChatPeer = (peer) => { activeChatPeer = peer; renderMessages(); };
+    window.closeChatView = () => { activeChatPeer = null; renderMessages(); };
 
-      document.getElementById('quick-post-input').value = '';
-      selectedQuickPostImageBase64 = null; selectedQuickPostMemeUrl = '';
-      document.getElementById('quick-post-img-preview').innerHTML = '';
-      document.getElementById('quick-post-selected-meme-tag').innerText = '';
-      closeQuickCreateModal();
-      activeFypIndex = 0;
-      navigateTo('feed');
+    function renderChatThread(peer) {
+      const me = (currentUserData?.username || '').toLowerCase();
+      const peerKey = peer.toLowerCase();
+      const peerUser = usersMap[peerKey] || { username: peer };
+      document.getElementById('chat-peer-avatar').innerHTML = renderAvatar(peerUser);
+      document.getElementById('chat-title').innerText = peer;
+      const thread = messagesList.filter(m => {
+        const s = (m.sender || m.buyer || '').toLowerCase();
+        const r = (m.seller || '').toLowerCase();
+        return (s === me && r === peerKey) || (s === peerKey && r === me);
+      }).sort((a,b) => new Date(a.timestamp||0) - new Date(b.timestamp||0));
+
+      const bubbles = document.getElementById('chat-bubbles');
+      bubbles.innerHTML = thread.map(m => {
+        const mine = (m.sender || m.buyer || '').toLowerCase() === me;
+        return `<div class="chat-bubble ${mine ? 'mine' : 'other'}">${escapeHtml(m.message || '')}${m.memeUrl ? `<img src="${escapeHtml(m.memeUrl)}" class="meme-sticker">` : ''}</div>`;
+      }).join('') || '<p style="color:#a1a1aa; font-size:13px;">Envie a primeira mensagem.</p>';
+      bubbles.scrollTop = bubbles.scrollHeight;
+    }
+
+    window.sendChatMessage = async function() {
+      const inp = document.getElementById('chat-input');
+      const text = inp.value.trim();
+      if (!text || !activeChatPeer || !currentUserData) return;
+      const msg = { sender: currentUserData.username, buyer: currentUserData.username, seller: activeChatPeer, message: text, timestamp: new Date().toISOString(), read: false };
+      messagesList.push(msg);
+      inp.value = '';
+      renderChatThread(activeChatPeer);
+      try { await addDoc(publicMessagesColl(), msg); } catch (e) {}
     };
 
+    /* PRODUTOS (ARNOS SHOP) */
+    window.saveProduct = async function() {
+      const name = document.getElementById('prod-name').value.trim();
+      const price = parseFloat(document.getElementById('prod-price').value);
+      const desc = document.getElementById('prod-desc').value.trim();
+      if (!name || isNaN(price)) return alert('Preencha nome e preço.');
+      const seller = currentUserData?.username || 'Arnos';
+      const prod = { id: 'prod_' + Date.now(), seller, name, price, description: desc, timestamp: new Date().toISOString() };
+      saveLocalProduct(prod);
+      closeProductModal();
+      document.getElementById('prod-name').value = '';
+      document.getElementById('prod-price').value = '';
+      document.getElementById('prod-desc').value = '';
+      renderMarketplace();
+      try { await addDoc(publicProductsColl(), prod); } catch (e) {}
+    };
+
+    function renderMarketplace() {
+      const merged = [...getLocalProducts(), ...productsList];
+      document.getElementById('marketplace-list').innerHTML = merged.length
+        ? merged.map(p => `<div class="card"><strong>${escapeHtml(p.name)}</strong><div style="color:#4ade80; font-weight:bold;">R$ ${Number(p.price||0).toFixed(2)}</div><p style="font-size:13px; color:#d4d4d8;">${escapeHtml(p.description||'')}</p><small style="color:#a1a1aa;">Vendedor: @${escapeHtml(p.seller||'')}</small></div>`).join('')
+        : '<div class="card" style="color:#a1a1aa;">Nenhum produto ainda.</div>';
+    }
+
+    /* GRUPOS (EM DESENVOLVIMENTO) */
+    window.submitCreateGroup = async function() {
+      const name = document.getElementById('group-create-name').value.trim() || 'Grupo';
+      closeCreateGroupModal();
+      openGroupDevModal(name);
+    };
+    function renderGroupsList() {
+      const defaults = [
+        { name: 'Arnos grupo', bio: 'Em desenvolvimento' },
+        { name: 'UNIDOS DE ELITE', bio: 'Em desenvolvimento' },
+        { name: 'CLA ALPHA', bio: 'Em desenvolvimento' }
+      ];
+      const list = groupsList.length ? groupsList : defaults;
+      document.getElementById('groups-list').innerHTML = list.map(g => `
+        <div class="conv-card" onclick="openGroupDevModal('${escapeStr(g.name)}')">
+          <div class="user-avatar">👥</div>
+          <div class="conv-meta">
+            <div class="conv-name">${escapeHtml(g.name)}</div>
+            <div class="conv-preview">🚧 Em desenvolvimento por causa de alguns bugs</div>
+          </div>
+        </div>`).join('');
+    }
+
+    /* FOR YOU */
     function getFypPosts() {
       const myUser = (currentUserData?.username || '').toLowerCase();
-      const priv = getPrivateFypPosts().filter(p => (p.author || '').toLowerCase() === myUser);
+      const priv = getPrivateFypPosts().filter(p => (p.author||'').toLowerCase() === myUser);
       const combined = [...priv, ...postsList];
-      if (combined.length > 0) return combined;
-      return [
-        { id: 'seed_1', author: 'Arnos', content: 'Bem-vindo ao Arnos v3.0 BETA 1! Arraste para baixo para ver recomendações.', memeUrl: 'https://i.imgflip.com/30b1gx.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() },
-        { id: 'seed_2', author: 'Lorenzo', content: 'Novo post na For You — teste curtir, comentar e responder.', memeUrl: 'https://i.imgflip.com/4t0m5.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() }
-      ];
+      return combined.length ? combined : [{ id: 'seed_1', author: 'Arnos', content: 'Bem-vindo ao Arnos v3.0 BETA 1!', memeUrl: 'https://i.imgflip.com/30b1gx.jpg', likes: [], comments: [], views: [], timestamp: new Date().toISOString() }];
     }
 
     function renderFypFeed() {
@@ -878,44 +830,31 @@
       if (!scroll) return;
       const list = getFypPosts();
       if (activeFypIndex >= list.length) activeFypIndex = 0;
-
       scroll.innerHTML = list.map((p, idx) => `
         <article class="fyp-slide" data-fyp-idx="${idx}">
-          <div class="fyp-media">
-            ${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}" alt="">` : (p.memeUrl ? `<img src="${escapeHtml(p.memeUrl)}" alt="">` : `<div class="fyp-sticker">✨</div>`)}
-          </div>
+          <div class="fyp-media">${p.imageUrl ? `<img src="${escapeHtml(p.imageUrl)}">` : (p.memeUrl ? `<img src="${escapeHtml(p.memeUrl)}">` : `<div class="fyp-sticker">✨</div>`)}</div>
           <div class="fyp-meta">
-            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-              <strong style="cursor:pointer; color:#25f4ee;" onclick="navigateTo('profile', '${escapeStr(p.author)}')">@${escapeHtml(p.author)}</strong>
-              ${p.isPrivateToAuthor ? '<span style="font-size:10px; background:#fe2c55; padding:2px 7px; border-radius:999px;">Só você vê</span>' : '<span style="font-size:10px; background:rgba(37,244,238,0.2); color:#25f4ee; padding:2px 7px; border-radius:999px;">For You</span>'}
+            <div style="display:flex; align-items:center; gap:8px; margin-bottom:6px;">
+              <strong style="cursor:pointer; color:#25f4ee;" onclick="navigateTo('profile','${escapeStr(p.author)}')">@${escapeHtml(p.author)}</strong>
+              ${p.isPrivateToAuthor ? '<span style="font-size:10px; background:#fe2c55; padding:2px 7px; border-radius:999px;">Só você vê</span>' : ''}
             </div>
             <p style="font-size:14px;">${escapeHtml(p.content || '')}</p>
           </div>
-        </article>
-      `).join('');
-
+        </article>`).join('');
       scroll.onscroll = () => {
-        const h = scroll.clientHeight || 1;
-        const idx = Math.round(scroll.scrollTop / h);
-        if (idx !== activeFypIndex && idx >= 0 && idx < list.length) {
-          activeFypIndex = idx;
-          updateFypRail();
-        }
+        const idx = Math.round(scroll.scrollTop / (scroll.clientHeight || 1));
+        if (idx !== activeFypIndex && idx >= 0 && idx < list.length) { activeFypIndex = idx; updateFypRail(); }
       };
-      scroll.scrollTop = activeFypIndex * scroll.clientHeight;
       updateFypRail();
     }
 
     function updateFypRail() {
-      const list = getFypPosts();
-      const post = list[activeFypIndex];
+      const post = getFypPosts()[activeFypIndex];
       if (!post) return;
-      const likes = post.likes || [];
-      const comments = post.comments || [];
-      const myUser = currentUserData?.username || '';
-      document.getElementById('fyp-like-btn')?.classList.toggle('liked', likes.includes(myUser));
+      const likes = post.likes || [], comments = post.comments || [];
+      document.getElementById('fyp-like-btn')?.classList.toggle('liked', likes.includes(currentUserData?.username || ''));
       document.getElementById('fyp-like-count').innerText = likes.length;
-      document.getElementById('fyp-comment-count').innerText = comments.reduce((s, c) => s + 1 + (c.replies ? c.replies.length : 0), 0);
+      document.getElementById('fyp-comment-count').innerText = comments.reduce((s,c) => s + 1 + (c.replies?.length || 0), 0);
     }
 
     window.fypToggleLike = async function() {
@@ -925,127 +864,54 @@
         const u = currentUserData.username;
         post.likes = post.likes || [];
         post.likes = post.likes.includes(u) ? post.likes.filter(x => x !== u) : [...post.likes, u];
-        savePrivateFypPost(post);
-        updateFypRail();
-        return;
+        savePrivateFypPost(post); updateFypRail(); return;
       }
-      await toggleLikePost(post.id);
-      updateFypRail();
+      await toggleLikePost(post.id); updateFypRail();
     };
 
     window.fypOpenComments = function() {
       const post = getFypPosts()[activeFypIndex];
       if (!post) return;
-      if (post.isPrivateToAuthor) {
-        activeOpenedPostId = post.id;
-        replyingToCommentId = null;
-        renderPrivateFypModal(post);
-        document.getElementById('modal-view-post').classList.remove('hidden');
-        return;
-      }
-      openPostModal(post.id);
+      activeOpenedPostId = post.id; replyingToCommentId = null;
+      renderOpenedPostModal(post);
+      document.getElementById('modal-view-post').classList.remove('hidden');
     };
 
-    function renderPrivateFypModal(post) {
-      document.getElementById('modal-post-avatar').innerHTML = renderAvatar(currentUserData, 'small');
-      document.getElementById('modal-post-author').innerText = post.author;
-      document.getElementById('modal-post-date').innerText = 'Apenas você vê';
+    function renderOpenedPostModal(post) {
+      document.getElementById('modal-post-avatar').innerHTML = renderAvatar(usersMap[(post.author||'').toLowerCase()], 'small');
+      document.getElementById('modal-post-author').innerText = post.author || 'Usuário';
+      document.getElementById('modal-post-date').innerText = new Date(post.timestamp || Date.now()).toLocaleString();
       document.getElementById('modal-post-content').innerText = post.content || '';
       document.getElementById('modal-post-image-container').innerHTML = post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" class="post-img">` : (post.memeUrl ? `<img src="${escapeHtml(post.memeUrl)}" class="meme-sticker">` : '');
       document.getElementById('modal-post-views-count').innerText = (post.views || []).length;
-      renderCommentsThreadList(post.comments || [], true, post);
-      document.getElementById('modal-btn-send-comment').onclick = () => {
+      document.getElementById('modal-post-like-btn').innerText = `❤️ Curtir (${(post.likes||[]).length})`;
+      document.getElementById('modal-post-like-btn').onclick = () => post.isPrivateToAuthor ? fypToggleLike() : toggleLikePost(post.id);
+      const comments = post.comments || [];
+      document.getElementById('modal-post-comments-count').innerText = comments.reduce((s,c) => s + 1 + (c.replies?.length||0), 0);
+      document.getElementById('modal-comments-list').innerHTML = comments.map(c => `<div class="comment-item"><strong>@${escapeHtml(c.author)}</strong>: ${escapeHtml(c.text||'')}</div>`).join('') || '<p style="color:#a1a1aa; font-size:12px;">Nenhum comentário.</p>';
+      document.getElementById('modal-btn-send-comment').onclick = async () => {
         const inp = document.getElementById('modal-comment-input');
         const txt = inp.value.trim();
-        if (!txt) return;
-        const entry = { id: 'lc_' + Date.now(), author: currentUserData.username, text: txt, likes: [], replies: [], timestamp: new Date().toISOString() };
-        post.comments = post.comments || [];
-        if (replyingToCommentId) {
-          const parent = post.comments.find(c => c.id === replyingToCommentId);
-          if (parent) { parent.replies = parent.replies || []; parent.replies.push(entry); }
-          cancelCommentReply();
-        } else post.comments.push(entry);
-        savePrivateFypPost(post);
+        if (!txt || !currentUserData) return;
+        const entry = { id: 'c_' + Date.now(), author: currentUserData.username, text: txt, timestamp: new Date().toISOString() };
+        post.comments = [...(post.comments||[]), entry];
         inp.value = '';
-        renderPrivateFypModal(post);
-        updateFypRail();
+        renderOpenedPostModal(post);
+        if (post.isPrivateToAuthor) savePrivateFypPost(post);
+        else { try { await updateDoc(publicPostDoc(post.id), { comments: post.comments }); } catch(e){} }
       };
     }
 
-    window.setReplyTarget = (id, author) => {
-      replyingToCommentId = id;
-      document.getElementById('modal-replying-banner').classList.remove('hidden');
-      document.getElementById('modal-replying-label').innerText = `Respondendo a @${author}`;
-      document.getElementById('modal-comment-input').focus();
-    };
-    window.cancelCommentReply = () => { replyingToCommentId = null; document.getElementById('modal-replying-banner').classList.add('hidden'); };
-
-    window.toggleCommentLike = async function(postId, commentId, isPrivateLocal = false) {
-      const myUser = currentUserData?.username;
-      if (!myUser) return;
-      if (isPrivateLocal) {
-        const post = getPrivateFypPosts().find(p => p.id === postId);
-        const c = post?.comments?.find(x => x.id === commentId);
-        if (!c) return;
-        c.likes = c.likes || [];
-        c.likes = c.likes.includes(myUser) ? c.likes.filter(x => x !== myUser) : [...c.likes, myUser];
-        savePrivateFypPost(post);
-        renderPrivateFypModal(post);
-        return;
-      }
+    async function toggleLikePost(postId) {
       const post = postsList.find(p => p.id === postId);
-      if (!post) return;
-      const comments = (post.comments || []).map(c => {
-        if (c.id !== commentId) return c;
-        const l = c.likes || [];
-        return { ...c, likes: l.includes(myUser) ? l.filter(x => x !== myUser) : [...l, myUser] };
-      });
-      await updateDoc(publicPostDoc(postId), { comments });
-    };
-
-    function renderCommentsThreadList(comments, isPrivateLocal = false, localPost = null) {
-      const container = document.getElementById('modal-comments-list');
-      document.getElementById('modal-post-comments-count').innerText = comments.reduce((s, c) => s + 1 + (c.replies ? c.replies.length : 0), 0);
-      if (!comments.length) { container.innerHTML = '<p style="color:#a1a1aa; font-size:12px;">Nenhum comentário.</p>'; return; }
-      const myUser = currentUserData?.username || '';
-      const pid = localPost ? localPost.id : activeOpenedPostId;
-      container.innerHTML = comments.map(c => {
-        const cLikes = c.likes || [];
-        return `
-          <div class="comment-item">
-            <div class="comment-header">
-              <div><strong>${escapeHtml(c.author)}</strong> ${renderBadges(c.author)}</div>
-              <span style="font-size:10px; color:#a1a1aa;">${new Date(c.timestamp || Date.now()).toLocaleTimeString()}</span>
-            </div>
-            <div>${escapeHtml(c.text || '')}</div>
-            ${c.memeUrl ? `<img src="${escapeHtml(c.memeUrl)}" class="meme-sticker">` : ''}
-            <div style="display:flex; gap:8px; margin-top:6px;">
-              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="toggleCommentLike('${pid}','${c.id}',${isPrivateLocal})">${cLikes.includes(myUser) ? '❤️' : '♡'} ${cLikes.length}</button>
-              <button type="button" style="padding:2px 8px; font-size:11px;" onclick="setReplyTarget('${c.id}','${escapeStr(c.author)}')">Responder</button>
-            </div>
-            ${(c.replies || []).map(r => `<div class="reply-thread"><strong>@${escapeHtml(r.author)}</strong>: ${escapeHtml(r.text || '')}</div>`).join('')}
-          </div>`;
-      }).join('');
+      if (!post || !currentUserData) return;
+      const u = currentUserData.username, likes = post.likes || [];
+      const next = likes.includes(u) ? likes.filter(x => x !== u) : [...likes, u];
+      post.likes = next;
+      try { await updateDoc(publicPostDoc(postId), { likes: next }); } catch(e){}
     }
 
-    window.toggleMemePicker = function(target) {
-      const map = { quick: 'quick-post-meme-picker', comment: 'modal-comment-meme-picker' };
-      const container = document.getElementById(map[target]);
-      if (!container) return;
-      container.classList.toggle('hidden');
-      if (!container.classList.contains('hidden')) {
-        container.innerHTML = MEMES_LIST.map(m => `<img src="${m.url}" class="meme-picker-item" onclick="selectMeme('${target}','${m.url}')">`).join('');
-      }
-    };
-    window.selectMeme = async function(target, url) {
-      if (target === 'quick') { selectedQuickPostMemeUrl = url; document.getElementById('quick-post-selected-meme-tag').innerText = '✓ Figurinha selecionada!'; document.getElementById('quick-post-meme-picker').classList.add('hidden'); }
-      else if (target === 'comment' && activeOpenedPostId && currentUserData) {
-        const post = postsList.find(p => p.id === activeOpenedPostId);
-        if (post) await updateDoc(publicPostDoc(activeOpenedPostId), { comments: [...(post.comments || []), { id: 'c_' + Date.now(), author: currentUserData.username, text: '', memeUrl: url, likes: [], replies: [], timestamp: new Date().toISOString() }] });
-        document.getElementById('modal-comment-meme-picker').classList.add('hidden');
-      }
-    };
-
+    /* AUTH & NAVIGATION */
     async function initAuth() {
       try {
         if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) await signInWithCustomToken(auth, __initial_auth_token);
@@ -1055,115 +921,61 @@
 
     onAuthStateChanged(auth, async (user) => {
       authUser = user;
+      hideLoadingView();
       const saved = localStorage.getItem('arnos_logged_username');
       if (saved) {
         try {
           const snap = await getDoc(publicUserDoc(saved));
           if (snap.exists()) { currentUserData = snap.data(); showMainInterface(); return; }
         } catch (e) {}
+        currentUserData = { username: saved, credits: 5.18, bio: '', avatarUrl: '', following: [] };
+        showMainInterface();
+        return;
       }
-      document.getElementById('view-loading').classList.add('hidden');
       showAuthInterface();
     });
 
     function setupListeners() {
       if (!authUser || listenersAttached) return;
       listenersAttached = true;
-      onSnapshot(publicUsersColl(), (s) => { usersMap = {}; s.forEach(d => usersMap[d.data().username.toLowerCase()] = d.data()); if (currentUserData && usersMap[currentUserData.username.toLowerCase()]) currentUserData = usersMap[currentUserData.username.toLowerCase()]; updateCreditsUI(); refreshCurrentView(); });
-      onSnapshot(publicPostsColl(), (s) => { postsList = []; s.forEach(d => postsList.push({ id: d.id, ...d.data() })); postsList.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); if (activeOpenedPostId) renderOpenedPostModal(activeOpenedPostId); renderFypFeed(); });
+      onSnapshot(publicUsersColl(), (s) => { usersMap = {}; s.forEach(d => usersMap[d.data().username.toLowerCase()] = d.data()); });
+      onSnapshot(publicPostsColl(), (s) => { postsList = []; s.forEach(d => postsList.push({ id: d.id, ...d.data() })); postsList.sort((a,b) => new Date(b.timestamp) - new Date(a.timestamp)); renderFypFeed(); });
       onSnapshot(publicProductsColl(), (s) => { productsList = []; s.forEach(d => productsList.push({ id: d.id, ...d.data() })); renderMarketplace(); });
-      onSnapshot(publicMessagesColl(), (s) => { messagesList = []; s.forEach(d => messagesList.push({ id: d.id, ...d.data() })); renderMessages(); });
+      onSnapshot(publicMessagesColl(), (s) => { messagesList = []; s.forEach(d => messagesList.push({ id: d.id, ...d.data() })); if (!document.getElementById('view-messages').classList.contains('hidden')) renderMessages(); });
       onSnapshot(publicGroupsColl(), (s) => { groupsList = []; s.forEach(d => groupsList.push({ id: d.id, ...d.data() })); renderGroupsList(); });
-      onSnapshot(publicModsColl(), (s) => { modsList = []; s.forEach(d => modsList.push({ id: d.id, ...d.data() })); renderModsView(); });
-      onSnapshot(publicNotificationsColl(), (s) => { notificationsList = []; s.forEach(d => notificationsList.push({ id: d.id, ...d.data() })); updateNotificationsBadge(); });
+      onSnapshot(publicModsColl(), (s) => { modsList = []; s.forEach(d => modsList.push({ id: d.id, ...d.data() })); document.getElementById('installed-mods-container').innerHTML = modsList.map(m => `<div class="card"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.code)})</div>`).join(''); });
+      onSnapshot(publicNotificationsColl(), (s) => { notificationsList = []; s.forEach(d => notificationsList.push({ id: d.id, ...d.data() })); });
     }
-
-    function updateCreditsUI() {
-      if (!currentUserData) return;
-      document.getElementById('user-credits-val').innerText = (currentUserData.credits || 0).toFixed(2);
-      const myKey = currentUserData.username.toLowerCase();
-      document.getElementById('nav-adm-btn')?.classList.toggle('hidden', !(myKey === 'arnos' || myKey === 'lorenzo'));
-    }
-
-    function updateNotificationsBadge() {
-      if (!currentUserData) return;
-      const myUser = currentUserData.username.toLowerCase();
-      const unread = notificationsList.filter(n => (n.recipient === 'all' || n.recipient === myUser) && !n.read).length;
-      const badge = document.getElementById('global-notification-counter');
-      badge.innerText = unread; badge.classList.toggle('hidden', unread === 0);
-    }
-
-    function renderNotificationsModalContent() {
-      const myUser = (currentUserData?.username || '').toLowerCase();
-      const list = notificationsList.filter(n => n.recipient === 'all' || n.recipient === myUser);
-      document.getElementById('notifications-modal-content-list').innerHTML = list.length ? list.map(n => `<div class="card" style="padding:10px;">🔔 ${escapeHtml(n.text)}</div>`).join('') : '<p style="color:#a1a1aa;">Sem notificações.</p>';
-    }
-
-    function renderBadges(u) {
-      const k = (u || '').toLowerCase();
-      let h = (k === 'arnos' || k === 'lorenzo') ? `<span class="badge-square badge-dono">Dono</span><span class="badge-square badge-bot">Bot</span>` : '';
-      if (usersMap[k]?.isDev) h += `<span class="badge-square badge-dev">DEV</span>`;
-      return h;
-    }
-
-    function renderAvatar(u, size = '') {
-      const name = u?.username || 'U';
-      return u?.avatarUrl ? `<img src="${escapeHtml(u.avatarUrl)}" class="user-avatar ${size}">` : `<div class="user-avatar ${size}">${name.charAt(0).toUpperCase()}</div>`;
-    }
-
-    window.toggleAuth = (mode) => {
-      document.getElementById('auth-title').innerText = mode === 'login' ? 'Entrar em conta' : 'Criar conta';
-      document.getElementById('form-signup').classList.toggle('hidden', mode === 'login');
-      document.getElementById('form-login').classList.toggle('hidden', mode !== 'login');
-    };
-
-    window.handleSignup = async function(e) {
-      e.preventDefault();
-      if (!authUser) await initAuth();
-      const name = document.getElementById('signup-username').value.trim();
-      const pwd = document.getElementById('signup-password').value;
-      const birthdate = document.getElementById('signup-birthdate').value;
-      const snap = await getDoc(publicUserDoc(name));
-      if (snap.exists()) return alert("Utilizador já existe.");
-      const userData = { username: name, password: pwd, birthdate, createdAt: new Date().toISOString(), credits: 0, avatarUrl: selectedAvatarBase64 || '', bio: '', following: [] };
-      await setDoc(publicUserDoc(name), userData);
-      currentUserData = userData;
-      localStorage.setItem('arnos_logged_username', name);
-      showMainInterface();
-    };
-
-    window.handleLogin = async function(e) {
-      e.preventDefault();
-      if (!authUser) await initAuth();
-      const name = document.getElementById('login-username').value.trim();
-      const pwd = document.getElementById('login-password').value;
-      const snap = await getDoc(publicUserDoc(name));
-      if (!snap.exists() || snap.data().password !== pwd) return alert("Credenciais incorretas.");
-      currentUserData = snap.data();
-      localStorage.setItem('arnos_logged_username', currentUserData.username);
-      showMainInterface();
-    };
-
-    window.logout = () => { localStorage.removeItem('arnos_logged_username'); currentUserData = null; showAuthInterface(); };
 
     function showAuthInterface() {
+      hideLoadingView();
       document.getElementById('app-header').classList.add('hidden');
       document.getElementById('tiktok-bottom-dock').classList.add('hidden');
       document.getElementById('view-auth').classList.remove('hidden');
     }
 
     function showMainInterface() {
+      hideLoadingView();
       document.getElementById('app-header').classList.remove('hidden');
       document.getElementById('tiktok-bottom-dock').classList.remove('hidden');
       document.getElementById('view-auth').classList.add('hidden');
-      updateCreditsUI(); setupListeners(); navigateTo('feed');
+      document.getElementById('user-credits-val').innerText = (currentUserData?.credits || 0).toFixed(2);
+      const k = (currentUserData?.username || '').toLowerCase();
+      document.getElementById('nav-adm-btn')?.classList.toggle('hidden', !(k === 'arnos' || k === 'lorenzo'));
+      setupListeners();
+      navigateTo('feed');
     }
 
     window.navigateTo = function(view, arg = null) {
+      hideLoadingView();
+      activeChatPeer = null;
       ['view-feed','view-groups','view-marketplace','view-messages','view-mods','view-profile','view-admin'].forEach(id => document.getElementById(id).classList.add('hidden'));
       document.getElementById('dock-home-btn')?.classList.toggle('active', view === 'feed');
       document.getElementById('dock-profile-btn')?.classList.toggle('active', view === 'profile');
       if (view === 'feed') { document.getElementById('view-feed').classList.remove('hidden'); renderFypFeed(); }
+      else if (view === 'groups') { document.getElementById('view-groups').classList.remove('hidden'); renderGroupsList(); }
+      else if (view === 'marketplace') { document.getElementById('view-marketplace').classList.remove('hidden'); renderMarketplace(); }
+      else if (view === 'messages') { document.getElementById('view-messages').classList.remove('hidden'); renderMessages(); }
       else if (view === 'profile') {
         document.getElementById('view-profile').classList.remove('hidden');
         currentProfileUsername = arg || currentUserData?.username || '';
@@ -1173,91 +985,58 @@
       }
     };
 
-    function refreshCurrentView() {
-      if (!document.getElementById('view-feed').classList.contains('hidden')) renderFypFeed();
-      else if (!document.getElementById('view-profile').classList.contains('hidden') && currentProfileUsername) renderProfile(currentProfileUsername);
-    }
-
-    window.openPostModal = async function(postId) {
-      activeOpenedPostId = postId;
-      replyingToCommentId = null;
-      cancelCommentReply();
-      renderOpenedPostModal(postId);
-      document.getElementById('modal-view-post').classList.remove('hidden');
-    };
-
-    function renderOpenedPostModal(postId) {
-      const post = postsList.find(p => p.id === postId);
-      if (!post) return;
-      document.getElementById('modal-post-avatar').innerHTML = renderAvatar(usersMap[post.author.toLowerCase()], 'small');
-      document.getElementById('modal-post-author').innerHTML = escapeHtml(post.author) + ' ' + renderBadges(post.author);
-      document.getElementById('modal-post-date').innerText = new Date(post.timestamp).toLocaleString();
-      document.getElementById('modal-post-content').innerText = post.content || '';
-      document.getElementById('modal-post-image-container').innerHTML = post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" class="post-img">` : (post.memeUrl ? `<img src="${escapeHtml(post.memeUrl)}" class="meme-sticker">` : '');
-      document.getElementById('modal-post-views-count').innerText = (post.views || []).length;
-      const likes = post.likes || [];
-      const btn = document.getElementById('modal-post-like-btn');
-      btn.innerText = `❤️ Curtir (${likes.length})`;
-      btn.onclick = () => toggleLikePost(postId);
-      renderCommentsThreadList(post.comments || [], false, null);
-      document.getElementById('modal-btn-send-comment').onclick = () => addCommentFromModal(postId);
-    }
-
-    async function addCommentFromModal(postId) {
-      const inp = document.getElementById('modal-comment-input');
-      const text = inp.value.trim();
-      if (!text || !currentUserData) return;
-      const post = postsList.find(p => p.id === postId);
-      if (!post) return;
-      const comments = [...(post.comments || [])];
-      const entry = { id: 'c_' + Date.now(), author: currentUserData.username, text, likes: [], replies: [], timestamp: new Date().toISOString() };
-      if (replyingToCommentId) {
-        const target = comments.find(c => c.id === replyingToCommentId);
-        if (target) target.replies = [...(target.replies || []), entry];
-        cancelCommentReply();
-      } else comments.push(entry);
-      await updateDoc(publicPostDoc(postId), { comments });
-      inp.value = '';
-    }
-
-    window.toggleLikePost = async function(postId) {
-      if (!currentUserData) return;
-      const post = postsList.find(p => p.id === postId);
-      if (!post) return;
-      const u = currentUserData.username;
-      const likes = post.likes || [];
-      await updateDoc(publicPostDoc(postId), { likes: likes.includes(u) ? likes.filter(x => x !== u) : [...likes, u] });
-    };
-
     function renderProfile(name) {
       const k = (name || '').toLowerCase();
       const user = usersMap[k] || { username: name, bio: '', avatarUrl: '', following: [] };
       document.getElementById('profile-name-display').innerHTML = `<span style="cursor:pointer;" onclick="openUserMoreInfoModal('${escapeStr(user.username)}')">${escapeHtml(user.username)}</span> ${renderBadges(user.username)}`;
       document.getElementById('profile-avatar-container').innerHTML = renderAvatar(user, 'large');
       document.getElementById('profile-bio-display').innerText = user.bio || 'Sem biografia.';
-      document.getElementById('profile-stats-summary').innerText = `A seguir: ${(user.following || []).length}`;
-      const isSelf = currentUserData?.username?.toLowerCase() === k;
-      document.getElementById('profile-deposit-card').classList.toggle('hidden', !isSelf);
-      document.getElementById('profile-action-btn-area').innerHTML = isSelf
-        ? `<button onclick="openSettingsModal()">⚙️ Editar</button>`
-        : `<button class="btn-primary" onclick="openDirectMsgModal('${escapeStr(user.username)}')">💬 Mensagem</button>`;
-      const postsDiv = document.getElementById('profile-posts-list');
-      postsDiv.innerHTML = postsList.filter(p => p.author.toLowerCase() === k).map(p => `<div class="card"><strong>@${escapeHtml(p.author)}</strong><p class="item-content">${escapeHtml(p.content || '')}</p></div>`).join('') || '<p style="color:#a1a1aa;">Sem posts.</p>';
+      document.getElementById('profile-stats-summary').innerText = `A seguir: ${(user.following||[]).length}`;
+      const isSelf = (currentUserData?.username||'').toLowerCase() === k;
+      document.getElementById('profile-action-btn-area').innerHTML = isSelf ? `<button onclick="openSettingsModal()">⚙️ Editar</button>` : `<button class="btn-primary" onclick="openDirectMsgModal('${escapeStr(user.username)}')">💬 Mensagem</button>`;
+      const posts = [...getPrivateFypPosts().filter(p => (p.author||'').toLowerCase() === k), ...postsList.filter(p => (p.author||'').toLowerCase() === k)];
+      document.getElementById('profile-posts-list').innerHTML = posts.map(p => `<div class="card"><strong>@${escapeHtml(p.author)}</strong><p class="item-content">${escapeHtml(p.content||'')}</p></div>`).join('') || '<p style="color:#a1a1aa;">Sem posts.</p>';
     }
 
-    window.saveProfileBio = async () => { if (!currentUserData) return; const bio = document.getElementById('profile-bio-input').value.trim(); await updateDoc(publicUserDoc(currentUserData.username), { bio }); currentUserData.bio = bio; renderProfile(currentUserData.username); closeSettingsModal(); };
-    window.saveCreatedMod = async () => { const code = document.getElementById('mod-create-code').value.trim(); const name = document.getElementById('mod-create-name').value.trim(); if (!code || !name || !currentUserData) return; await addDoc(publicModsColl(), { code, name, author: currentUserData.username, timestamp: new Date().toISOString() }); closeCreateModModal(); };
-    window.saveProduct = async () => { const name = document.getElementById('prod-name').value.trim(); const price = parseFloat(document.getElementById('prod-price').value); if (!name || isNaN(price) || !currentUserData) return; await addDoc(publicProductsColl(), { seller: currentUserData.username, name, price, description: document.getElementById('prod-desc').value.trim(), timestamp: new Date().toISOString() }); closeProductModal(); };
-    window.submitCreateGroup = async () => { const name = document.getElementById('group-create-name').value.trim(); if (!name || !currentUserData) return; await addDoc(publicGroupsColl(), { name, bio: document.getElementById('group-create-bio').value.trim(), owner: currentUserData.username, timestamp: new Date().toISOString() }); closeCreateGroupModal(); };
-    window.sendDirectMessageFromProfile = async () => { const target = document.getElementById('direct-msg-target-username').value; const text = document.getElementById('direct-msg-text').value.trim(); if (!text || !currentUserData) return; await addDoc(publicMessagesColl(), { sender: currentUserData.username, buyer: currentUserData.username, seller: target, message: text, timestamp: new Date().toISOString(), read: false }); closeDirectMsgModal(); };
+    document.getElementById('signup-avatar-file')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = (ev) => { selectedAvatarBase64 = ev.target.result; const img = document.getElementById('signup-avatar-preview'); img.src = selectedAvatarBase64; img.style.display = 'block'; document.getElementById('signup-avatar-placeholder').style.display = 'none'; }; r.readAsDataURL(f);
+    });
+    document.getElementById('quick-post-image-file')?.addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = (ev) => { selectedQuickPostImageBase64 = ev.target.result; document.getElementById('quick-post-img-preview').innerHTML = `<img src="${selectedQuickPostImageBase64}" style="max-width:100%; max-height:150px; border-radius:8px;">`; }; r.readAsDataURL(f);
+    });
+
+    window.submitQuickPost = async function() {
+      const content = document.getElementById('quick-post-input').value.trim();
+      if (!content && !selectedQuickPostImageBase64 && !selectedQuickPostMemeUrl) return alert('Adicione texto, foto ou figurinha.');
+      const post = { id: 'fyp_local_' + Date.now(), author: currentUserData?.username || 'Usuário', content, imageUrl: selectedQuickPostImageBase64 || '', memeUrl: selectedQuickPostMemeUrl || '', timestamp: new Date().toISOString(), likes: [], comments: [], views: [], isPrivateToAuthor: true };
+      savePrivateFypPost(post);
+      document.getElementById('quick-post-input').value = ''; selectedQuickPostImageBase64 = null; selectedQuickPostMemeUrl = '';
+      document.getElementById('quick-post-img-preview').innerHTML = ''; document.getElementById('quick-post-selected-meme-tag').innerText = '';
+      closeQuickCreateModal(); activeFypIndex = 0; navigateTo('feed');
+    };
+
+    window.toggleMemePicker = (target) => {
+      const el = document.getElementById(target === 'quick' ? 'quick-post-meme-picker' : 'modal-comment-meme-picker');
+      if (!el) return; el.classList.toggle('hidden');
+      if (!el.classList.contains('hidden')) el.innerHTML = MEMES_LIST.map(m => `<img src="${m.url}" class="meme-picker-item" onclick="selectMeme('${target}','${m.url}')">`).join('');
+    };
+    window.selectMeme = (target, url) => {
+      if (target === 'quick') { selectedQuickPostMemeUrl = url; document.getElementById('quick-post-selected-meme-tag').innerText = '✓ Figurinha selecionada!'; document.getElementById('quick-post-meme-picker').classList.add('hidden'); }
+    };
+
+    window.toggleAuth = (m) => { document.getElementById('auth-title').innerText = m === 'login' ? 'Entrar em conta' : 'Criar conta'; document.getElementById('form-signup').classList.toggle('hidden', m === 'login'); document.getElementById('form-login').classList.toggle('hidden', m !== 'login'); };
+    window.handleSignup = async (e) => { e.preventDefault(); const name = document.getElementById('signup-username').value.trim(); const pwd = document.getElementById('signup-password').value; const birthdate = document.getElementById('signup-birthdate').value; const userData = { username: name, password: pwd, birthdate, createdAt: new Date().toISOString(), credits: 0, avatarUrl: selectedAvatarBase64 || '', bio: '', following: [] }; currentUserData = userData; localStorage.setItem('arnos_logged_username', name); showMainInterface(); try { await setDoc(publicUserDoc(name), userData); } catch(err){} };
+    window.handleLogin = async (e) => { e.preventDefault(); const name = document.getElementById('login-username').value.trim(); const pwd = document.getElementById('login-password').value; try { const snap = await getDoc(publicUserDoc(name)); if (snap.exists() && snap.data().password !== pwd) return alert('Senha incorreta.'); currentUserData = snap.exists() ? snap.data() : { username: name, credits: 0 }; } catch(err){ currentUserData = { username: name, credits: 0 }; } localStorage.setItem('arnos_logged_username', currentUserData.username); showMainInterface(); };
+    window.logout = () => { localStorage.removeItem('arnos_logged_username'); currentUserData = null; showAuthInterface(); };
+    window.saveProfileBio = async () => { if (!currentUserData) return; currentUserData.bio = document.getElementById('profile-bio-input').value.trim(); renderProfile(currentUserData.username); closeSettingsModal(); try { await updateDoc(publicUserDoc(currentUserData.username), { bio: currentUserData.bio }); } catch(e){} };
+    window.sendDirectMessageFromProfile = async () => { const target = document.getElementById('direct-msg-target-username').value; const text = document.getElementById('direct-msg-text').value.trim(); if (!text || !currentUserData) return; const msg = { sender: currentUserData.username, buyer: currentUserData.username, seller: target, message: text, timestamp: new Date().toISOString(), read: false }; messagesList.push(msg); closeDirectMsgModal(); navigateTo('messages'); openChatPeer(target); try { await addDoc(publicMessagesColl(), msg); } catch(e){} };
+    window.saveCreatedMod = async () => { const code = document.getElementById('mod-create-code').value.trim(); const name = document.getElementById('mod-create-name').value.trim(); if (!code || !name) return; closeCreateModModal(); try { await addDoc(publicModsColl(), { code, name, author: currentUserData?.username || 'Arnos', timestamp: new Date().toISOString() }); } catch(e){} };
     window.toggleLogoGroupsMenu = (e) => { e.stopPropagation(); document.getElementById('logo-groups-dropdown').classList.toggle('hidden'); };
-    window.toggleDynamicThemeSetting = async (checked) => { if (!currentUserData) return; await updateDoc(publicUserDoc(currentUserData.username), { useDynamicTheme: checked }); };
-
-    function renderGroupsList() { document.getElementById('groups-list').innerHTML = groupsList.map(g => `<div class="card"><strong>${escapeHtml(g.name)}</strong></div>`).join(''); }
-    function renderMarketplace() { document.getElementById('marketplace-list').innerHTML = productsList.map(p => `<div class="card"><strong>${escapeHtml(p.name)}</strong> - R$ ${Number(p.price||0).toFixed(2)}</div>`).join(''); }
-    function renderMessages() { document.getElementById('messages-conversations-list').innerHTML = messagesList.slice(-15).map(m => `<div class="card"><strong>${escapeHtml(m.sender||m.buyer)}</strong>: ${escapeHtml(m.message||'')}</div>`).join(''); }
-    function renderModsView() { document.getElementById('installed-mods-container').innerHTML = modsList.map(m => `<div class="card"><strong>${escapeHtml(m.name)}</strong> (${escapeHtml(m.code)})</div>`).join(''); }
-
+    function renderNotificationsModalContent() { document.getElementById('notifications-modal-content-list').innerHTML = notificationsList.length ? notificationsList.map(n => `<div class="card" style="padding:10px;">🔔 ${escapeHtml(n.text)}</div>`).join('') : '<p style="color:#a1a1aa;">Sem notificações.</p>'; }
+    function renderBadges(u) { const k = (u||'').toLowerCase(); return (k==='arnos'||k==='lorenzo') ? `<span class="badge-square badge-dono">Dono</span><span class="badge-square badge-bot">Bot</span>` : ''; }
+    function renderAvatar(u, size='') { const n = u?.username||'U'; return u?.avatarUrl ? `<img src="${escapeHtml(u.avatarUrl)}" class="user-avatar ${size}">` : `<div class="user-avatar ${size}">${n.charAt(0).toUpperCase()}</div>`; }
     function escapeHtml(s) { return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
     function escapeStr(s) { return String(s||'').replace(/'/g,"\\'").replace(/"/g,'\\"'); }
     window.onload = () => initAuth();
